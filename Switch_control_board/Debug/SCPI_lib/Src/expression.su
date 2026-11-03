@@ -1,0 +1,7 @@
+../SCPI_lib/Src/expression.c:53:27:numericRange	24	static
+../SCPI_lib/Src/expression.c:84:20:SCPI_ExprNumericListEntry	48	static
+../SCPI_lib/Src/expression.c:135:20:SCPI_ExprNumericListEntryInt	64	static
+../SCPI_lib/Src/expression.c:166:20:SCPI_ExprNumericListEntryDouble	64	static
+../SCPI_lib/Src/expression.c:192:27:channelSpec	40	static
+../SCPI_lib/Src/expression.c:226:27:channelRange	56	static
+../SCPI_lib/Src/expression.c:267:20:SCPI_ExprChannelListEntry	72	static

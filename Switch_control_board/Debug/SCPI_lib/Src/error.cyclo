@@ -1,0 +1,10 @@
+../SCPI_lib/Src/error.c:55:6:SCPI_ErrorInit	1
+../SCPI_lib/Src/error.c:63:13:SCPI_ErrorEmitEmpty	5
+../SCPI_lib/Src/error.c:78:13:SCPI_ErrorEmit	3
+../SCPI_lib/Src/error.c:90:6:SCPI_ErrorClear	1
+../SCPI_lib/Src/error.c:108:13:SCPI_ErrorPop	3
+../SCPI_lib/Src/error.c:123:9:SCPI_ErrorCount	1
+../SCPI_lib/Src/error.c:131:20:SCPI_ErrorAddInternal	3
+../SCPI_lib/Src/error.c:179:6:SCPI_ErrorPushEx	8
+../SCPI_lib/Src/error.c:208:6:SCPI_ErrorPush	1
+../SCPI_lib/Src/error.c:218:14:SCPI_ErrorTranslate	46
