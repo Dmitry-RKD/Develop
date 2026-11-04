@@ -1,0 +1,14 @@
+../Tcp_Server/Src/scpi_cmd.c:16:15:SCPI_CmdTst	1
+../Tcp_Server/Src/scpi_cmd.c:20:15:SCPI_CmdTstQ	1
+../Tcp_Server/Src/scpi_cmd.c:25:15:SCPI_CmdStat	1
+../Tcp_Server/Src/scpi_cmd.c:28:15:SCPI_CmdCtyp	4
+../Tcp_Server/Src/scpi_cmd.c:49:15:SCPI_CmdSlotCond	1
+../Tcp_Server/Src/scpi_cmd.c:55:15:SCPI_CmdClose	13
+../Tcp_Server/Src/scpi_cmd.c:94:15:SCPI_CmdOpen	1
+../Tcp_Server/Src/scpi_cmd.c:131:15:SCPI_CmdState	1
+../Tcp_Server/Src/scpi_cmd.c:137:15:SCPI_CmdStatus	1
+../Tcp_Server/Src/scpi_cmd.c:144:15:SCPI_CmdGroupColor	1
+../Tcp_Server/Src/scpi_cmd.c:149:15:SCPI_CmdGroupColorQ	1
+../Tcp_Server/Src/scpi_cmd.c:155:15:SCPI_CmdReset	1
+../Tcp_Server/Src/scpi_cmd.c:159:9:parse_range_token	15
+../Tcp_Server/Src/scpi_cmd.c:202:6:SCPI_Relay_ClearMask	2

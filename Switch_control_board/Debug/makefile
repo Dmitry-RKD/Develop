@@ -11,6 +11,7 @@ RM := rm -rf
 -include sources.mk
 -include Tcp_Server/Src/subdir.mk
 -include SCPI_lib/Src/subdir.mk
+-include Protocol_RS485/Src/subdir.mk
 -include Drivers/STM32F1xx_HAL_Driver/Src/subdir.mk
 -include Drivers/Ethernet/W5500/subdir.mk
 -include Drivers/Ethernet/DHCP/subdir.mk
@@ -65,8 +66,8 @@ all: main-build
 main-build: Switch_control_board.elf secondary-outputs
 
 # Tool invocations
-Switch_control_board.elf Switch_control_board.map: $(OBJS) $(USER_OBJS) C:\Users\VirtWin10\Desktop\Home_mode\Switch_control_board\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Switch_control_board.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\VirtWin10\Desktop\Home_mode\Switch_control_board\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Switch_control_board.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Switch_control_board.elf Switch_control_board.map: $(OBJS) $(USER_OBJS) C:\Users\Dmitry\Desktop\Project\Work_mode\Switch_control_board\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Switch_control_board.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\Dmitry\Desktop\Project\Work_mode\Switch_control_board\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Switch_control_board.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

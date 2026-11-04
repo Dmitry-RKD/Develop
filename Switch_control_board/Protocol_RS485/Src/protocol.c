@@ -8,8 +8,9 @@
 #include "protocol.h"
 #include <string.h>
 
-static void RelayMaster_Reset(void)
-{
+RelaySystem_t relay_system;
+
+static void RelayMaster_Reset(void) {
     memset(&relay_system, 0, sizeof(relay_system));
 }
 
@@ -20,8 +21,7 @@ static HAL_StatusTypeDef RelayMaster_AddBoard(uint8_t address, uint8_t relay_cou
     if (relay_count == 0 || relay_count > RELAY_MAX_CHANNELS)
         return HAL_ERROR;
 
-    RelayBoard_t *board =
-        &relay_system.boards[relay_system.board_count];
+    RelayBoard_t *board = &relay_system.boards[relay_system.board_count];
 
     memset(board, 0, sizeof(RelayBoard_t));
 
@@ -37,30 +37,32 @@ static HAL_StatusTypeDef RelayMaster_AddBoard(uint8_t address, uint8_t relay_cou
 }
 
 static HAL_StatusTypeDef RelayMaster_DetectBoard(uint8_t address){
-    uint8_t relay_count = 0;
+    uint8_t relay_count = 72;
 
-    if (RelayProtocol_ReadEEPROM(address,0x0019,&relay_count,1) != HAL_OK)
-    {
-        return HAL_ERROR;
-    }
+//    if (RelayProtocol_ReadEEPROM(address,0x0019,&relay_count,1) != HAL_OK)
+//    {
+//        return HAL_ERROR;
+//    }
 
     return RelayMaster_AddBoard(address, relay_count);
 }
 
 HAL_StatusTypeDef RelayMaster_Init(void) {
+
     RelayMaster_Reset();
 
-    for (uint8_t address = RELAY_ADDRESS_MIN;
-         address <= RELAY_ADDRESS_MAX;
-         address++)
+    for (uint8_t address = RELAY_ADDRESS_MIN; address <= RELAY_ADDRESS_MAX; address++)
     {
-        if (RelayMaster_DetectBoard(address) == HAL_OK)
-        {
-            if (relay_system.board_count >= RELAY_MAX_BOARDS)
-                break;
-        }
+//        if (RelayMaster_DetectBoard(address) == HAL_OK)
+//        {
+//            if (relay_system.board_count >= RELAY_MAX_BOARDS)
+//                break;
+//        }
     }
+    uint8_t addr = 3;
 
+    RelayMaster_DetectBoard(addr);
+//    relay_system.board_count++;
     if (relay_system.board_count == 0)
     {
         relay_system.initialized = 0;

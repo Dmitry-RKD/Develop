@@ -15,17 +15,9 @@
 
 void RS485_Init(void);
 
-HAL_StatusTypeDef RS485_Transmit(
-    uint8_t *data,
-    uint16_t length,
-    uint32_t timeout
-);
+HAL_StatusTypeDef RS485_Transmit(uint8_t *data, uint16_t length,uint32_t timeout);
 
-HAL_StatusTypeDef RS485_Receive(
-    uint8_t *data,
-    uint16_t length,
-    uint32_t timeout
-);
+HAL_StatusTypeDef RS485_Receive(uint8_t *data, uint16_t length, uint32_t timeout);
 
 void RS485_SetTransmitMode(void);
 void RS485_SetReceiveMode(void);

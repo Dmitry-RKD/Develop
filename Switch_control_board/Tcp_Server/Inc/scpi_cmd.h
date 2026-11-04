@@ -15,11 +15,20 @@
 #include "ieee488.h"
 #include "Config.h"
 #include "stdio.h"
+#include "protocol.h"
+#include "RS485_protocol.h"
 
 
+scpi_result_t SCPI_CmdStat(scpi_t* context);
+scpi_result_t SCPI_CmdCtyp(scpi_t* context);
+scpi_result_t SCPI_CmdSlotCond(scpi_t* context);
 scpi_result_t SCPI_CmdTst(scpi_t* context);
 scpi_result_t SCPI_CmdReset(scpi_t* context);
-//
-//int16_t parse_range_token_numb(char *buffer,_State_mode *State_mode);
+scpi_result_t SCPI_CmdClose(scpi_t* context);
+scpi_result_t SCPI_CmdOpen(scpi_t* context);
+
+void SCPI_Relay_ClearMask(void);
+
+int16_t parse_range_token (char *buffer);
 
 #endif /* INC_SCPI_CMD_H_ */

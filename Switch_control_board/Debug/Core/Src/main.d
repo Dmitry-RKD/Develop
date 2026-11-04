@@ -24,30 +24,32 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_port.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_port.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/W5500/w5500.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/scpi.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/parser.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/config.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/cc.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/error.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/constants.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/minimal.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/units.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/utils.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/expression.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Tcp_Server/Inc/tcp_scpi_server.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/socket.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Tcp_Server/Inc/scpi_cmd.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/parser.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/error.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/W5500/w5500.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/scpi.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/config.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/cc.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/constants.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/minimal.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/units.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/utils.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/expression.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Tcp_Server/Inc/tcp_scpi_server.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/socket.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Tcp_Server/Inc/scpi_cmd.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/Inc/protocol.h \
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:
@@ -74,28 +76,30 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_port.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_port.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/W5500/w5500.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/scpi.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/parser.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/config.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/cc.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/error.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/constants.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/minimal.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/units.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/utils.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/expression.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Tcp_Server/Inc/tcp_scpi_server.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/socket.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Tcp_Server/Inc/scpi_cmd.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/parser.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/error.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/W5500/w5500.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/scpi.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/config.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/cc.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/constants.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/minimal.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/units.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/utils.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/expression.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Tcp_Server/Inc/tcp_scpi_server.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/socket.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Tcp_Server/Inc/scpi_cmd.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/ieee488.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/Inc/protocol.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h:

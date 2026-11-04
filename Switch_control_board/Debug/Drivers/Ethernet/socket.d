@@ -27,7 +27,7 @@ Drivers/Ethernet/socket.o: ../Drivers/Ethernet/socket.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
  ../Drivers/Ethernet/W5500/w5500.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h
+ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h
 ../Drivers/Ethernet/socket.h:
 ../Drivers/Ethernet/wizchip_conf.h:
 ../Core/Inc/Config.h:
@@ -58,4 +58,4 @@ Drivers/Ethernet/socket.o: ../Drivers/Ethernet/socket.c \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
 ../Drivers/Ethernet/W5500/w5500.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:

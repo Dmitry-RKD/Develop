@@ -1,0 +1,5 @@
+../Tcp_Server/Src/tcp_scpi_server.c:22:8:SCPI_Write	24	static
+../Tcp_Server/Src/tcp_scpi_server.c:35:8:SCPI_Write_buf	24	static
+../Tcp_Server/Src/tcp_scpi_server.c:43:5:SCPI_Error	16	static
+../Tcp_Server/Src/tcp_scpi_server.c:85:19:tcp_scpi_server_init	40	static
+../Tcp_Server/Src/tcp_scpi_server.c:112:6:run_tcp_scpi_server	8	static

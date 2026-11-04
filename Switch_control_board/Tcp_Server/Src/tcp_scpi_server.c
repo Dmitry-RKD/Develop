@@ -65,12 +65,15 @@ scpi_command_t scpi_commands[] = {
 	{ .pattern = "ROUTe:OPEN", .callback = SCPI_CmdOpen},
 	{.pattern = "ROUTe:OPEN:ALL", .callback = SCPI_CmdReset},
 	{.pattern = "ROUTe:CLOSE:ALL", .callback = SCPI_CmdReset},
+	{.pattern = "SYST:CTYP?",	.callback = SCPI_CmdCtyp},
+	{.pattern = "DIAG:MOD:STAT?", .callback = SCPI_CmdStat},
+	{.pattern = "STAT:MOD:SLOT1:COND?", .callback = SCPI_CmdSlotCond},
 	{ .pattern = "*TST", .callback = SCPI_CmdTst},
 	{ .pattern = "*RST", .callback = SCPI_CmdReset},
 	{ .pattern = "*CLS", .callback = SCPI_CoreCls},
 	{ .pattern = "*TST?", .callback = SCPI_CmdTst},
     {.pattern = "*OPC?", .callback = SCPI_CoreOpcQ,},
-	{ .pattern = "*IDN?", .callback = SCPI_CoreIdnQ}, /* Возвращает ИДН оборудования */
+	{ .pattern = "*IDN?", .callback = SCPI_CoreIdnQ},
     {.pattern = "SYSTem:ERRor[:NEXT]?", .callback = SCPI_SystemErrorNextQ,},
     {.pattern = "SYSTem:ERRor:COUNt?", .callback = SCPI_SystemErrorCountQ,},
     SCPI_CMD_LIST_END,
@@ -80,7 +83,7 @@ scpi_command_t scpi_commands[] = {
 // LED:GROup:MODE 1 ; LED:GROup:FLASh 1 ; LED:GROup:SET (@1) ; LED:GROup:STAte  ON
 
 HAL_StatusTypeDef tcp_scpi_server_init(void) {
-	SCPI_Init(&scpi_context, scpi_commands, &scpi_interface, scpi_units_def,"Ethernet Switch","Chanel:72","SN 0001","SV 0001",
+	SCPI_Init(&scpi_context, scpi_commands, &scpi_interface, scpi_units_def,"Agilent Technologies","34921A","MY53156151","2.51-2.43-2.07-1.05",
 			tcp.rx_buf, sizeof(tcp.rx_buf), scpi_error_queue_data,SIZE_BUFFER_ERROR);
 
 	tcp.ptr_tx_buf = tcp.tx_buf;

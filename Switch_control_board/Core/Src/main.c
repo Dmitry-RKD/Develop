@@ -26,6 +26,8 @@
 #include "Config.h"
 #include "scpi.h"
 #include <tcp_scpi_server.h>
+#include "RS485_protocol.h"
+#include "protocol.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -106,6 +108,10 @@ int main(void)
   	Error_Handler();
   if (tcp_scpi_server_init() != HAL_OK)
 	  Error_Handler();
+  HAL_GPIO_WritePin(SELECT_METER_GPIO_Port, SELECT_METER_Pin, SET);
+  HAL_Delay(100);
+  HAL_GPIO_WritePin(SELECT_METER_GPIO_Port, SELECT_METER_Pin, RESET);
+  RelayMaster_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */

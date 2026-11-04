@@ -1,0 +1,33 @@
+
+:ROUT:CLOS (@%s); *OPC? - замыкание
+:ROUT:OPEN (@%s); *OPC? - размыкание
+:ROUT:OPEN:ALL %d; *OPC? - размыкание всего слота
+:SYST:CTYP? %d - информация о слоте. Ответ "Agilent Technologies,34921A,MY12345678,1.00", либо "Agilent Technologies,0,0,0", если пусто
+*IDN? . Ответ "Agilent Technologies,34980A,MY53156151,2.51-2.43-2.07-1.05"
+DIAG:MOD:STAT? %d - состояние реле в слоте.
+STAT:MOD:SLOT%d:COND? - состояние подключенного разъема к слоту. Ответ "+3"
+
+uint8_t Protocol_GetFrameLength(uint8_t cmd) {
+	switch (cmd) {
+	case CMD_RESULT:
+		return 4;
+	case CMD_SELF_TEST:
+		return 4;
+	case CMD_TEST_RESULT:
+		return 4;
+	case CMD_EEPROM_WRITE:
+		return 4;
+	case CMD_CLOSE:
+		return 4 + MASK_BUFFER_SIZE;
+	case CMD_OPEN:
+		return 4 + MASK_BUFFER_SIZE;
+	case CMD_EEPROM_READ:
+		return 6;
+	case CMD_CLOSE_ALL:
+		return 4;
+	case CMD_RESET:
+		return 4;
+	default:
+		return 0;
+	}
+}
