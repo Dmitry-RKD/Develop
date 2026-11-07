@@ -1,0 +1,4 @@
+../Drivers/Ethernet/loopback/loopback.c:13:9:loopback_tcps	14
+../Drivers/Ethernet/loopback/loopback.c:92:9:loopback_tcpc	15
+../Drivers/Ethernet/loopback/loopback.c:185:9:loopback_udps	9
+../Drivers/Ethernet/loopback/loopback.c:234:9:loopback_udpc	9

@@ -1,0 +1,5 @@
+../Core/Src/mode_handler.c:14:9:Mode_Handler	9
+../Core/Src/mode_handler.c:30:6:Run_mode_sequence	27
+../Core/Src/mode_handler.c:111:6:Run_mode_single	27
+../Core/Src/mode_handler.c:203:6:Run_mode_multi	21
+../Core/Src/mode_handler.c:271:6:Run_mode_SelfTest	13

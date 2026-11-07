@@ -1,0 +1,1879 @@
+"<!DOCTYPE html>\r\n"
+"<html lang='en'>\r\n"
+
+"<head>\r\n"
+
+"<meta charset='UTF-8'>\r\n"
+"<meta name='viewport' content='width=device-width,initial-scale=1.0'>\r\n"
+
+"<title>STM32 Bootloader</title>\r\n"
+
+
+"<style>\r\n"
+
+/* ========================= */
+/* GENERAL                   */
+/* ========================= */
+
+"*{\r\n"
+"box-sizing:border-box;\r\n"
+"margin:0;\r\n"
+"padding:0;\r\n"
+"}\r\n"
+
+"body{\r\n"
+"font-family:Arial,Helvetica,sans-serif;\r\n"
+"background:#101318;\r\n"
+"color:#e8eaed;\r\n"
+"min-height:100vh;\r\n"
+"}\r\n"
+
+".hidden{\r\n"
+"display:none !important;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* HEADER                    */
+/* ========================= */
+
+".header{\r\n"
+"height:64px;\r\n"
+"background:#181c22;\r\n"
+"border-bottom:1px solid #303640;\r\n"
+"display:flex;\r\n"
+"align-items:center;\r\n"
+"padding:0 25px;\r\n"
+"}\r\n"
+
+".logo{\r\n"
+"font-size:20px;\r\n"
+"font-weight:bold;\r\n"
+"letter-spacing:1px;\r\n"
+"}\r\n"
+
+".header-right{\r\n"
+"margin-left:auto;\r\n"
+"display:flex;\r\n"
+"align-items:center;\r\n"
+"gap:12px;\r\n"
+"}\r\n"
+
+".online{\r\n"
+"width:10px;\r\n"
+"height:10px;\r\n"
+"border-radius:50%;\r\n"
+"background:#36d278;\r\n"
+"box-shadow:0 0 8px #36d278;\r\n"
+"}\r\n"
+
+".ip-address{\r\n"
+"font-size:13px;\r\n"
+"color:#9da5b1;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* CONTAINER                 */
+/* ========================= */
+
+".container{\r\n"
+"max-width:1100px;\r\n"
+"margin:30px auto;\r\n"
+"padding:0 20px;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* CARD                      */
+/* ========================= */
+
+".card{\r\n"
+"background:#181c22;\r\n"
+"border:1px solid #303640;\r\n"
+"border-radius:10px;\r\n"
+"padding:25px;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* LOGIN                     */
+/* ========================= */
+
+".login-container{\r\n"
+"max-width:420px;\r\n"
+"margin:100px auto;\r\n"
+"padding:0 20px;\r\n"
+"}\r\n"
+
+".login-title{\r\n"
+"text-align:center;\r\n"
+"font-size:24px;\r\n"
+"font-weight:bold;\r\n"
+"margin-bottom:8px;\r\n"
+"}\r\n"
+
+".login-subtitle{\r\n"
+"text-align:center;\r\n"
+"font-size:13px;\r\n"
+"color:#8f98a5;\r\n"
+"margin-bottom:30px;\r\n"
+"}\r\n"
+
+".input-group{\r\n"
+"margin-bottom:18px;\r\n"
+"}\r\n"
+
+".input-group label{\r\n"
+"display:block;\r\n"
+"font-size:13px;\r\n"
+"color:#aeb5bf;\r\n"
+"margin-bottom:7px;\r\n"
+"}\r\n"
+
+".input-group input{\r\n"
+"width:100%;\r\n"
+"height:42px;\r\n"
+"background:#101318;\r\n"
+"border:1px solid #3a414c;\r\n"
+"border-radius:6px;\r\n"
+"color:#fff;\r\n"
+"padding:0 12px;\r\n"
+"font-size:14px;\r\n"
+"outline:none;\r\n"
+"}\r\n"
+
+".input-group input:focus{\r\n"
+"border-color:#367cf4;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* BUTTONS                   */
+/* ========================= */
+
+".button{\r\n"
+"border:0;\r\n"
+"border-radius:6px;\r\n"
+"height:40px;\r\n"
+"padding:0 20px;\r\n"
+"font-size:14px;\r\n"
+"font-weight:bold;\r\n"
+"cursor:pointer;\r\n"
+"}\r\n"
+
+".button-primary{\r\n"
+"background:#367cf4;\r\n"
+"color:#fff;\r\n"
+"}\r\n"
+
+".button-primary:hover{\r\n"
+"background:#2868d6;\r\n"
+"}\r\n"
+
+".login-button{\r\n"
+"width:100%;\r\n"
+"}\r\n"
+
+".button:disabled{\r\n"
+"opacity:.5;\r\n"
+"cursor:not-allowed;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* ERROR                     */
+/* ========================= */
+
+".error-message{\r\n"
+"display:none;\r\n"
+"margin-top:15px;\r\n"
+"padding:10px;\r\n"
+"background:#3a1e23;\r\n"
+"border:1px solid #71333d;\r\n"
+"border-radius:6px;\r\n"
+"color:#ff8795;\r\n"
+"font-size:13px;\r\n"
+"text-align:center;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* TABS                      */
+/* ========================= */
+
+".tabs{\r\n"
+"display:flex;\r\n"
+"gap:4px;\r\n"
+"margin-bottom:20px;\r\n"
+"border-bottom:1px solid #303640;\r\n"
+"}\r\n"
+
+".tab{\r\n"
+"padding:12px 22px;\r\n"
+"background:transparent;\r\n"
+"border:0;\r\n"
+"color:#8f98a5;\r\n"
+"font-size:14px;\r\n"
+"cursor:pointer;\r\n"
+"border-bottom:2px solid transparent;\r\n"
+"}\r\n"
+
+".tab:hover{\r\n"
+"color:#fff;\r\n"
+"}\r\n"
+
+".tab.active{\r\n"
+"color:#fff;\r\n"
+"border-bottom:2px solid #367cf4;\r\n"
+"}\r\n"
+
+".tab-content{\r\n"
+"display:none;\r\n"
+"}\r\n"
+
+".tab-content.active{\r\n"
+"display:block;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* FIRMWARE GRID             */
+/* ========================= */
+
+".firmware-grid{\r\n"
+"display:grid;\r\n"
+"grid-template-columns:repeat(2,1fr);\r\n"
+"gap:18px;\r\n"
+"}\r\n"
+
+".firmware-card{\r\n"
+"background:#181c22;\r\n"
+"border:1px solid #303640;\r\n"
+"border-radius:8px;\r\n"
+"padding:20px;\r\n"
+"}\r\n"
+
+".firmware-header{\r\n"
+"display:flex;\r\n"
+"align-items:center;\r\n"
+"margin-bottom:18px;\r\n"
+"}\r\n"
+
+".firmware-name{\r\n"
+"font-size:18px;\r\n"
+"font-weight:bold;\r\n"
+"}\r\n"
+
+".firmware-status{\r\n"
+"margin-left:auto;\r\n"
+"font-size:11px;\r\n"
+"padding:5px 9px;\r\n"
+"border-radius:12px;\r\n"
+"}\r\n"
+
+".status-valid{\r\n"
+"background:#183b2a;\r\n"
+"color:#48dc8a;\r\n"
+"}\r\n"
+
+".status-empty{\r\n"
+"background:#292d34;\r\n"
+"color:#858d99;\r\n"
+"}\r\n"
+
+".status-error{\r\n"
+"background:#3a1e23;\r\n"
+"color:#ff8795;\r\n"
+"}\r\n"
+
+".info-row{\r\n"
+"display:flex;\r\n"
+"justify-content:space-between;\r\n"
+"padding:8px 0;\r\n"
+"border-bottom:1px solid #272c34;\r\n"
+"font-size:13px;\r\n"
+"}\r\n"
+
+".info-label{\r\n"
+"color:#8f98a5;\r\n"
+"}\r\n"
+
+".info-value{\r\n"
+"font-family:monospace;\r\n"
+"color:#e4e7eb;\r\n"
+"}\r\n"
+
+".firmware-button{\r\n"
+"width:100%;\r\n"
+"margin-top:18px;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* HEX PROGRAMMER            */
+/* ========================= */
+
+".program-box{\r\n"
+"margin-top:25px;\r\n"
+"padding:20px;\r\n"
+"border:1px dashed #414957;\r\n"
+"border-radius:8px;\r\n"
+"background:#15191f;\r\n"
+"}\r\n"
+
+".program-box-title{\r\n"
+"font-size:16px;\r\n"
+"font-weight:bold;\r\n"
+"margin-bottom:18px;\r\n"
+"}\r\n"
+
+".file-input{\r\n"
+"width:100%;\r\n"
+"padding:10px;\r\n"
+"background:#101318;\r\n"
+"border:1px solid #3a414c;\r\n"
+"border-radius:6px;\r\n"
+"color:#aeb5bf;\r\n"
+"}\r\n"
+
+".address-input{\r\n"
+"width:220px;\r\n"
+"height:38px;\r\n"
+"background:#101318;\r\n"
+"border:1px solid #3a414c;\r\n"
+"border-radius:6px;\r\n"
+"color:#fff;\r\n"
+"padding:0 10px;\r\n"
+"font-family:monospace;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* PROGRESS                  */
+/* ========================= */
+
+".progress-container{\r\n"
+"margin-top:20px;\r\n"
+"display:none;\r\n"
+"}\r\n"
+
+".progress-bar{\r\n"
+"height:8px;\r\n"
+"background:#292e36;\r\n"
+"border-radius:5px;\r\n"
+"overflow:hidden;\r\n"
+"}\r\n"
+
+".progress-value{\r\n"
+"height:100%;\r\n"
+"width:0%;\r\n"
+"background:#367cf4;\r\n"
+"transition:width .2s;\r\n"
+"}\r\n"
+
+".progress-text{\r\n"
+"margin-top:8px;\r\n"
+"font-size:12px;\r\n"
+"color:#8f98a5;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* STATUS                    */
+/* ========================= */
+
+".status-table{\r\n"
+"width:100%;\r\n"
+"border-collapse:collapse;\r\n"
+"}\r\n"
+
+".status-table td{\r\n"
+"padding:12px;\r\n"
+"border-bottom:1px solid #303640;\r\n"
+"}\r\n"
+
+".status-table td:first-child{\r\n"
+"color:#8f98a5;\r\n"
+"width:40%;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* SETTINGS                  */
+/* ========================= */
+
+".settings-row{\r\n"
+"margin-bottom:18px;\r\n"
+"}\r\n"
+
+".settings-row label{\r\n"
+"display:block;\r\n"
+"font-size:13px;\r\n"
+"color:#aeb5bf;\r\n"
+"margin-bottom:7px;\r\n"
+"}\r\n"
+
+".settings-row input{\r\n"
+"width:100%;\r\n"
+"max-width:400px;\r\n"
+"height:40px;\r\n"
+"background:#101318;\r\n"
+"border:1px solid #3a414c;\r\n"
+"border-radius:6px;\r\n"
+"color:#fff;\r\n"
+"padding:0 12px;\r\n"
+"}\r\n"
+
+
+/* ========================= */
+/* RESPONSIVE                */
+/* ========================= */
+
+"@media(max-width:700px){\r\n"
+
+".firmware-grid{\r\n"
+"grid-template-columns:1fr;\r\n"
+"}\r\n"
+
+".tabs{\r\n"
+"overflow-x:auto;\r\n"
+"}\r\n"
+
+".header{\r\n"
+"padding:0 15px;\r\n"
+"}\r\n"
+
+".logo{\r\n"
+"font-size:16px;\r\n"
+"}\r\n"
+
+"}\r\n"
+
+"</style>\r\n"
+
+"</head>\r\n"
+
+
+"<body>\r\n"
+
+
+/* ================================================= */
+/* LOGIN PAGE                                         */
+/* ================================================= */
+
+"<div id='loginPage' class='login-container'>\r\n"
+
+"<div class='card'>\r\n"
+
+"<div class='login-title'>STM32 BOOTLOADER</div>\r\n"
+
+"<div class='login-subtitle'>Firmware programming system</div>\r\n"
+
+
+"<div class='input-group'>\r\n"
+"<label for='login'>Login</label>\r\n"
+"<input id='login' type='text' autocomplete='username'>\r\n"
+"</div>\r\n"
+
+
+"<div class='input-group'>\r\n"
+"<label for='password'>Password</label>\r\n"
+"<input id='password' type='password' autocomplete='current-password'>\r\n"
+"</div>\r\n"
+
+
+"<button class='button button-primary login-button' "
+"onclick='loginUser()'>LOGIN</button>\r\n"
+
+
+"<div id='loginError' class='error-message'>"
+"Invalid login or password"
+"</div>\r\n"
+
+"</div>\r\n"
+"</div>\r\n"
+
+
+
+/* ================================================= */
+/* MAIN PAGE                                          */
+/* ================================================= */
+
+"<div id='mainPage' class='hidden'>\r\n"
+
+
+/* HEADER */
+
+"<div class='header'>\r\n"
+
+"<div class='logo'>STM32 BOOTLOADER</div>\r\n"
+
+"<div class='header-right'>\r\n"
+
+"<div class='online'></div>\r\n"
+
+"<div id='ipAddress' class='ip-address'>IP: ---</div>\r\n"
+
+"<button class='button' onclick='logoutUser()'>"
+"LOGOUT"
+"</button>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+
+/* MAIN CONTAINER */
+
+"<div class='container'>\r\n"
+
+
+/* TABS */
+
+"<div class='tabs'>\r\n"
+
+"<button id='tabProgram' class='tab active' "
+"onclick='showTab(\"program\")'>"
+"PROGRAM"
+"</button>\r\n"
+
+"<button id='tabStatus' class='tab' "
+"onclick='showTab(\"status\")'>"
+"STATUS"
+"</button>\r\n"
+
+"<button id='tabSettings' class='tab' "
+"onclick='showTab(\"settings\")'>"
+"SETTINGS"
+"</button>\r\n"
+
+"</div>\r\n"
+
+
+
+/* ================================================= */
+/* PROGRAM TAB                                        */
+/* ================================================= */
+
+"<div id='programTab' class='tab-content active'>\r\n"
+
+
+"<div class='firmware-grid'>\r\n"
+
+
+/* FIRMWARE 1 */
+
+"<div class='firmware-card'>\r\n"
+
+"<div class='firmware-header'>\r\n"
+"<div class='firmware-name'>Firmware 1</div>\r\n"
+"<div id='fw1Status' class='firmware-status status-empty'>"
+"EMPTY"
+"</div>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Address</span>\r\n"
+"<span id='fw1Address' class='info-value'>"
+"0x08010000"
+"</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Size</span>\r\n"
+"<span id='fw1Size' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Version</span>\r\n"
+"<span id='fw1Version' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<button class='button button-primary firmware-button' "
+"onclick='programFirmware(1)'>"
+"PROGRAM"
+"</button>\r\n"
+
+"</div>\r\n"
+
+
+
+/* FIRMWARE 2 */
+
+"<div class='firmware-card'>\r\n"
+
+"<div class='firmware-header'>\r\n"
+"<div class='firmware-name'>Firmware 2</div>\r\n"
+"<div id='fw2Status' class='firmware-status status-empty'>"
+"EMPTY"
+"</div>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Address</span>\r\n"
+"<span id='fw2Address' class='info-value'>"
+"0x08030000"
+"</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Size</span>\r\n"
+"<span id='fw2Size' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Version</span>\r\n"
+"<span id='fw2Version' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<button class='button button-primary firmware-button' "
+"onclick='programFirmware(2)'>"
+"PROGRAM"
+"</button>\r\n"
+
+"</div>\r\n"
+
+
+
+/* FIRMWARE 3 */
+
+"<div class='firmware-card'>\r\n"
+
+"<div class='firmware-header'>\r\n"
+"<div class='firmware-name'>Firmware 3</div>\r\n"
+"<div id='fw3Status' class='firmware-status status-empty'>"
+"EMPTY"
+"</div>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Address</span>\r\n"
+"<span id='fw3Address' class='info-value'>"
+"0x08050000"
+"</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Size</span>\r\n"
+"<span id='fw3Size' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Version</span>\r\n"
+"<span id='fw3Version' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<button class='button button-primary firmware-button' "
+"onclick='programFirmware(3)'>"
+"PROGRAM"
+"</button>\r\n"
+
+"</div>\r\n"
+
+
+
+/* FIRMWARE 4 */
+
+"<div class='firmware-card'>\r\n"
+
+"<div class='firmware-header'>\r\n"
+"<div class='firmware-name'>Firmware 4</div>\r\n"
+"<div id='fw4Status' class='firmware-status status-empty'>"
+"EMPTY"
+"</div>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Address</span>\r\n"
+"<span id='fw4Address' class='info-value'>"
+"0x08070000"
+"</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Size</span>\r\n"
+"<span id='fw4Size' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='info-row'>\r\n"
+"<span class='info-label'>Version</span>\r\n"
+"<span id='fw4Version' class='info-value'>---</span>\r\n"
+"</div>\r\n"
+
+"<button class='button button-primary firmware-button' "
+"onclick='programFirmware(4)'>"
+"PROGRAM"
+"</button>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+
+
+/* ================================================= */
+/* HEX PROGRAMMER                                    */
+/* ================================================= */
+
+"<div class='program-box'>\r\n"
+
+"<div class='program-box-title'>"
+"HEX File Programmer"
+"</div>\r\n"
+
+
+"<div class='settings-row'>\r\n"
+
+"<label for='hexAddress'>Target address</label>\r\n"
+
+"<input id='hexAddress' "
+"class='address-input' "
+"type='text' "
+"value='0x08010000'>\r\n"
+
+"</div>\r\n"
+
+
+"<div class='settings-row'>\r\n"
+
+"<label for='hexFile'>HEX file</label>\r\n"
+
+"<input id='hexFile' "
+"class='file-input' "
+"type='file' "
+"accept='.hex'>\r\n"
+
+"</div>\r\n"
+
+
+"<button class='button button-primary' "
+"onclick='uploadHex()'>"
+"UPLOAD HEX"
+"</button>\r\n"
+
+
+"<div id='progressContainer' "
+"class='progress-container'>\r\n"
+
+"<div class='progress-bar'>\r\n"
+
+"<div id='progressValue' "
+"class='progress-value'></div>\r\n"
+
+"</div>\r\n"
+
+"<div id='progressText' "
+"class='progress-text'>0%</div>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+
+
+/* ================================================= */
+/* STATUS TAB                                        */
+/* ================================================= */
+
+"<div id='statusTab' class='tab-content'>\r\n"
+
+"<div class='card'>\r\n"
+
+"<table class='status-table'>\r\n"
+
+"<tr>\r\n"
+"<td>Bootloader version</td>\r\n"
+"<td id='bootVersion'>---</td>\r\n"
+"</tr>\r\n"
+
+"<tr>\r\n"
+"<td>MCU</td>\r\n"
+"<td id='mcuName'>STM32F411RE</td>\r\n"
+"</tr>\r\n"
+
+"<tr>\r\n"
+"<td>Flash size</td>\r\n"
+"<td id='flashSize'>---</td>\r\n"
+"</tr>\r\n"
+
+"<tr>\r\n"
+"<td>Network</td>\r\n"
+"<td id='networkStatus'>---</td>\r\n"
+"</tr>\r\n"
+
+"<tr>\r\n"
+"<td>MAC address</td>\r\n"
+"<td id='macAddress'>---</td>\r\n"
+"</tr>\r\n"
+
+"<tr>\r\n"
+"<td>IP address</td>\r\n"
+"<td id='statusIp'>---</td>\r\n"
+"</tr>\r\n"
+
+"</table>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+
+
+/* ================================================= */
+/* SETTINGS TAB                                      */
+/* ================================================= */
+
+"<div id='settingsTab' class='tab-content'>\r\n"
+
+"<div class='card'>\r\n"
+
+"<div class='program-box-title'>"
+"Bootloader Settings"
+"</div>\r\n"
+
+
+"<div class='settings-row'>\r\n"
+
+"<label for='settingsIp'>IP address</label>\r\n"
+
+"<input id='settingsIp' "
+"type='text' "
+"value='192.168.1.50'>\r\n"
+
+"</div>\r\n"
+
+
+"<div class='settings-row'>\r\n"
+
+"<label for='settingsLogin'>Login</label>\r\n"
+
+"<input id='settingsLogin' "
+"type='text' "
+"value='admin'>\r\n"
+
+"</div>\r\n"
+
+
+"<div class='settings-row'>\r\n"
+
+"<label for='settingsPassword'>Password</label>\r\n"
+
+"<input id='settingsPassword' "
+"type='password'>\r\n"
+
+"</div>\r\n"
+
+
+"<button class='button button-primary' "
+"onclick='saveSettings()'>"
+"SAVE SETTINGS"
+"</button>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+
+/* CLOSE CONTAINER AND MAIN PAGE */
+
+"</div>\r\n"
+"</div>\r\n"
+
+
+
+/* ================================================= */
+/* JAVASCRIPT                                        */
+/* ================================================= */
+
+"<script>\r\n"
+
+
+"let authenticated=false;\r\n"
+
+
+/* ========================= */
+/* LOGIN                     */
+/* ========================= */
+
+"function loginUser(){\r\n"
+
+"let login=document.getElementById('login').value;\r\n"
+"let password=document.getElementById('password').value;\r\n"
+
+"let data='login='+encodeURIComponent(login)+ '&password='+encodeURIComponent(password);\r\n"
+
+"fetch('/login.cgi',{\r\n"
+"method:'POST',\r\n"
+"headers:{'Content-Type':'application/x-www-form-urlencoded'},\r\n"
+"body:data\r\n"
+"})\r\n"
+
+".then(response=>response.json())\r\n"
+
+".then(result=>{\r\n"
+
+"if(result.login==1){\r\n"
+
+"authenticated=true;\r\n"
+
+"document.getElementById('loginPage').classList.add('hidden');\r\n"
+"document.getElementById('mainPage').classList.remove('hidden');\r\n"
+
+"loadFirmwareInfo();\r\n"
+"loadStatus();\r\n"
+
+"}else{\r\n"
+
+"document.getElementById('loginError').style.display='block';\r\n"
+
+"}\r\n"
+
+"})\r\n"
+
+".catch(error=>{\r\n"
+
+"document.getElementById('loginError').style.display='block';\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* LOGOUT                    */
+/* ========================= */
+
+"function logoutUser(){\r\n"
+
+"fetch('/logout.cgi')\r\n"
+
+".then(()=>{\r\n"
+
+"authenticated=false;\r\n"
+
+"document.getElementById('mainPage').classList.add('hidden');\r\n"
+"document.getElementById('loginPage').classList.remove('hidden');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* TABS                      */
+/* ========================= */
+
+"function showTab(tab){\r\n"
+
+"document.getElementById('tabProgram').classList.remove('active');\r\n"
+"document.getElementById('tabStatus').classList.remove('active');\r\n"
+"document.getElementById('tabSettings').classList.remove('active');\r\n"
+
+"document.getElementById('programTab').classList.remove('active');\r\n"
+"document.getElementById('statusTab').classList.remove('active');\r\n"
+"document.getElementById('settingsTab').classList.remove('active');\r\n"
+
+
+"if(tab==='program'){\r\n"
+
+"document.getElementById('tabProgram').classList.add('active');\r\n"
+"document.getElementById('programTab').classList.add('active');\r\n"
+
+"}\r\n"
+
+
+"if(tab==='status'){\r\n"
+
+"document.getElementById('tabStatus').classList.add('active');\r\n"
+"document.getElementById('statusTab').classList.add('active');\r\n"
+
+"loadStatus();\r\n"
+
+"}\r\n"
+
+
+"if(tab==='settings'){\r\n"
+
+"document.getElementById('tabSettings').classList.add('active');\r\n"
+"document.getElementById('settingsTab').classList.add('active');\r\n"
+
+"loadSettings();\r\n"
+
+"}\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* FIRMWARE INFO             */
+/* ========================= */
+
+"function loadFirmwareInfo(){\r\n"
+
+"fetch('/firmware.cgi')\r\n"
+
+".then(response=>response.json())\r\n"
+
+".then(data=>{\r\n"
+
+"if(!data.firmware)return;\r\n"
+
+"data.firmware.forEach((fw,index)=>{\r\n"
+
+"let n=index+1;\r\n"
+
+"let address=document.getElementById('fw'+n+'Address');\r\n"
+"let size=document.getElementById('fw'+n+'Size');\r\n"
+"let version=document.getElementById('fw'+n+'Version');\r\n"
+"let status=document.getElementById('fw'+n+'Status');\r\n"
+
+"if(address)address.textContent=fw.address;\r\n"
+"if(size)size.textContent=fw.size;\r\n"
+"if(version)version.textContent=fw.version;\r\n"
+
+"if(status){\r\n"
+
+"if(fw.valid){\r\n"
+
+"status.textContent='VALID';\r\n"
+"status.className='firmware-status status-valid';\r\n"
+
+"}else{\r\n"
+
+"status.textContent='EMPTY';\r\n"
+"status.className='firmware-status status-empty';\r\n"
+
+"}\r\n"
+
+"}\r\n"
+
+"});\r\n"
+
+"})\r\n"
+
+".catch(error=>{\r\n"
+
+"console.log('Firmware info error');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* SELECT FIRMWARE           */
+/* ========================= */
+
+"function programFirmware(id){\r\n"
+
+"if(!confirm('Program Firmware '+id+'?'))return;\r\n"
+
+"let data='firmware='+id;\r\n"
+
+"fetch('/select.cgi',{\r\n"
+"method:'POST',\r\n"
+"headers:{'Content-Type':'application/x-www-form-urlencoded'},\r\n"
+"body:data\r\n"
+"})\r\n"
+
+".then(response=>response.json())\r\n"
+
+".then(result=>{\r\n"
+
+"if(result.result==1){\r\n"
+
+"alert('Firmware '+id+' selected.');\r\n"
+
+"}else{\r\n"
+
+"alert('Programming error.');\r\n"
+
+"}\r\n"
+
+"})\r\n"
+
+".catch(error=>{\r\n"
+
+"alert('Communication error.');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* STATUS                    */
+/* ========================= */
+
+"function loadStatus(){\r\n"
+
+"fetch('/status.cgi')\r\n"
+
+".then(response=>response.json())\r\n"
+
+".then(data=>{\r\n"
+
+"if(data.version)\r\n"
+"document.getElementById('bootVersion').textContent=data.version;\r\n"
+
+"if(data.flash)\r\n"
+"document.getElementById('flashSize').textContent=data.flash;\r\n"
+
+"if(data.mac)\r\n"
+"document.getElementById('macAddress').textContent=data.mac;\r\n"
+
+"if(data.ip){\r\n"
+
+"document.getElementById('statusIp').textContent=data.ip;\r\n"
+
+"document.getElementById('ipAddress').textContent='IP: '+data.ip;\r\n"
+
+"}\r\n"
+
+"if(data.network)\r\n"
+"document.getElementById('networkStatus').textContent=data.network;\r\n"
+
+"})\r\n"
+
+".catch(error=>{\r\n"
+
+"console.log('Status error');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* SETTINGS                  */
+/* ========================= */
+
+"function loadSettings(){\r\n"
+
+"fetch('/settings.cgi')\r\n"
+
+".then(response=>response.json())\r\n"
+
+".then(data=>{\r\n"
+
+"if(data.ip)\r\n"
+"document.getElementById('settingsIp').value=data.ip;\r\n"
+
+"if(data.login)\r\n"
+"document.getElementById('settingsLogin').value=data.login;\r\n"
+
+"})\r\n"
+
+".catch(error=>{\r\n"
+
+"console.log('Settings error');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+"function saveSettings(){\r\n"
+
+"let ip=document.getElementById('settingsIp').value;\r\n"
+"let login=document.getElementById('settingsLogin').value;\r\n"
+"let password=document.getElementById('settingsPassword').value;\r\n"
+
+"let data='ip='+encodeURIComponent(ip)+'&login='+encodeURIComponent(login)+'&password='+encodeURIComponent(password);\r\n"
+
+"fetch('/settings.cgi',{\r\n"
+"method:'POST',\r\n"
+"headers:{'Content-Type':'application/x-www-form-urlencoded'},\r\n"
+"body:data\r\n"
+"})\r\n"
+
+".then(response=>response.json())\r\n"
+
+".then(result=>{\r\n"
+
+"if(result.result==1){\r\n"
+
+"alert('Settings saved.');\r\n"
+
+"}else{\r\n"
+
+"alert('Failed to save settings.');\r\n"
+
+"}\r\n"
+
+"})\r\n"
+
+".catch(error=>{\r\n"
+
+"alert('Communication error.');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+
+
+/* ========================= */
+/* HEX UPLOAD                */
+/* ========================= */
+
+"function uploadHex(){\r\n"
+
+"let file=document.getElementById('hexFile').files[0];\r\n"
+"let address=document.getElementById('hexAddress').value;\r\n"
+
+"if(!file){\r\n"
+
+"alert('Select HEX file.');\r\n"
+"return;\r\n"
+
+"}\r\n"
+
+
+"if(!confirm('Program HEX file at '+address+'?'))return;\r\n"
+
+
+"let formData=new FormData();\r\n"
+
+"formData.append('file',file);\r\n"
+"formData.append('address',address);\r\n"
+
+
+"let xhr=new XMLHttpRequest();\r\n"
+
+
+"document.getElementById('progressContainer').style.display='block';\r\n"
+
+
+"xhr.upload.onprogress=function(e){\r\n"
+
+"if(e.lengthComputable){\r\n"
+
+"let percent=Math.round((e.loaded/e.total)*100);\r\n"
+
+"document.getElementById('progressValue').style.width=percent+'%';\r\n"
+
+"document.getElementById('progressText').textContent=percent+'%';\r\n"
+
+"}\r\n"
+
+"};\r\n"
+
+
+"xhr.onload=function(){\r\n"
+
+"if(xhr.status==200){\r\n"
+
+"alert('HEX programming completed.');\r\n"
+
+"loadFirmwareInfo();\r\n"
+
+"}else{\r\n"
+
+"alert('HEX programming error.');\r\n"
+
+"}\r\n"
+
+"};\r\n"
+
+
+"xhr.onerror=function(){\r\n"
+
+"alert('Communication error.');\r\n"
+
+"};\r\n"
+
+
+"xhr.open('POST','/program.cgi',true);\r\n"
+
+"xhr.send(formData);\r\n"
+
+"}\r\n"
+
+
+"</script>\r\n"
+
+
+"</body>\r\n"
+"</html>\r\n";
+
+const char index_page[] =
+
+"<!DOCTYPE html>\r\n"
+"<html lang='en'>\r\n"
+
+"<head>\r\n"
+
+"<meta charset='UTF-8'>\r\n"
+"<meta name='viewport' content='width=device-width,initial-scale=1'>\r\n"
+
+"<title>STM32 Network Settings</title>\r\n"
+
+"<style>\r\n"
+
+/* RESET */
+"*{"
+"margin:0;"
+"padding:0;"
+"box-sizing:border-box;"
+"}\r\n"
+
+"body{"
+"background:#1d2025;"
+"font-family:Arial,Helvetica,sans-serif;"
+"color:#eeeeee;"
+"}\r\n"
+
+/* HEADER */
+
+".header{"
+"height:70px;"
+"display:flex;"
+"align-items:center;"
+"justify-content:space-between;"
+"padding:0 25px;"
+"background:#2c3138;"
+"border-bottom:2px solid #444;"
+"}\r\n"
+
+".title{"
+"font-size:28px;"
+"font-weight:bold;"
+"}\r\n"
+
+".statusArea{"
+"display:flex;"
+"align-items:center;"
+"gap:12px;"
+"}\r\n"
+
+"#online{"
+"width:16px;"
+"height:16px;"
+"border-radius:50%;"
+"background:#ff3030;"
+"box-shadow:0 0 10px #900;"
+"}\r\n"
+
+/* MAIN */
+
+".container{"
+"max-width:700px;"
+"margin:30px auto;"
+"padding:20px;"
+"}\r\n"
+
+".settings{"
+"background:#2b3138;"
+"border-radius:10px;"
+"padding:25px;"
+"border:1px solid #555;"
+"}\r\n"
+
+".settings h2{"
+"margin-bottom:25px;"
+"text-align:center;"
+"}\r\n"
+
+".row{"
+"display:flex;"
+"justify-content:space-between;"
+"align-items:center;"
+"margin:15px 0;"
+"}\r\n"
+
+".row span:first-child{"
+"color:#cccccc;"
+"}\r\n"
+
+".value{"
+"color:#00d4ff;"
+"font-weight:bold;"
+"}\r\n"
+
+"input[type=text]{"
+"width:240px;"
+"padding:8px;"
+"border-radius:5px;"
+"border:none;"
+"background:#ffffff;"
+"color:#000000;"
+"}\r\n"
+
+"input[type=checkbox]{"
+"width:20px;"
+"height:20px;"
+"}\r\n"
+
+/* BUTTONS */
+
+".buttons{"
+"text-align:center;"
+"margin-top:30px;"
+"}\r\n"
+
+".btn{"
+"padding:10px 20px;"
+"margin:5px;"
+"border:none;"
+"border-radius:5px;"
+"cursor:pointer;"
+"font-weight:bold;"
+"transition:.2s;"
+"}\r\n"
+
+".btn:hover{"
+"transform:scale(1.05);"
+"}\r\n"
+
+".green{"
+"background:#18a34a;"
+"color:white;"
+"}\r\n"
+
+".yellow{"
+"background:#d08c00;"
+"color:white;"
+"}\r\n"
+
+".red{"
+"background:#cc3030;"
+"color:white;"
+"}\r\n"
+
+/* FOOTER STATUS */
+
+".footer{"
+"display:flex;"
+"justify-content:center;"
+"gap:35px;"
+"padding:15px;"
+"margin-top:20px;"
+"background:#2c3138;"
+"border-top:2px solid #444;"
+"font-size:14px;"
+"}\r\n"
+
+/* SPINNER */
+
+"#spinner{"
+"display:none;"
+"position:fixed;"
+"left:50%;"
+"top:50%;"
+"width:70px;"
+"height:70px;"
+"margin-left:-35px;"
+"margin-top:-35px;"
+"border:8px solid #555;"
+"border-top:8px solid #00b7ff;"
+"border-radius:50%;"
+"animation:spin 1s linear infinite;"
+"z-index:1000;"
+"}\r\n"
+
+"@keyframes spin{"
+"0%{transform:rotate(0deg);}"
+"100%{transform:rotate(360deg);}"
+"}\r\n"
+
+"</style>\r\n"
+
+"<script>\r\n"
+
+"function $(id)\r\n"
+"{\r\n"
+"return document.getElementById(id);\r\n"
+"}\r\n"
+
+"var okCounter=0;\r\n"
+"var errCounter=0;\r\n"
+"var ping=0;\r\n"
+"var requestStart=0;\r\n"
+
+"function showSpinner()\r\n"
+"{\r\n"
+"$('spinner').style.display='block';\r\n"
+"}\r\n"
+
+"function hideSpinner()\r\n"
+"{\r\n"
+"$('spinner').style.display='none';\r\n"
+"}\r\n"
+
+"function setOnline(state)\r\n"
+"{\r\n"
+
+"var o=$('online');\r\n"
+
+"if(state)\r\n"
+"{\r\n"
+"o.style.background='#00ff00';\r\n"
+"o.style.boxShadow='0 0 12px #00ff00';\r\n"
+"}\r\n"
+
+"else\r\n"
+"{\r\n"
+"o.style.background='#ff0000';\r\n"
+"o.style.boxShadow='0 0 12px #ff0000';\r\n"
+"}\r\n"
+
+"}\r\n"
+
+"function updateStats()\r\n"
+"{\r\n"
+
+"$('okCnt').innerHTML=okCounter;\r\n"
+"$('errCnt').innerHTML=errCounter;\r\n"
+"$('ping').innerHTML=ping+' ms';\r\n"
+
+"}\r\n"
+
+"function request(method,url,data,callback)\r\n"
+"{\r\n"
+
+"showSpinner();\r\n"
+
+"requestStart=Date.now();\r\n"
+
+"var xhr=new XMLHttpRequest();\r\n"
+
+"xhr.onreadystatechange=function()\r\n"
+"{\r\n"
+
+"if(xhr.readyState!=4)return;\r\n"
+
+"hideSpinner();\r\n"
+
+"ping=Date.now()-requestStart;\r\n"
+
+"if(xhr.status==200)\r\n"
+"{\r\n"
+
+"okCounter++;\r\n"
+"setOnline(true);\r\n"
+"updateStats();\r\n"
+
+"try\r\n"
+"{\r\n"
+
+"var obj=JSON.parse(xhr.responseText);\r\n"
+
+"if(callback)callback(obj);\r\n"
+
+"}\r\n"
+
+"catch(e)\r\n"
+"{\r\n"
+
+"console.log(e);\r\n"
+
+"}\r\n"
+
+"}\r\n"
+
+"else\r\n"
+"{\r\n"
+
+"errCounter++;\r\n"
+
+"setOnline(false);\r\n"
+
+"updateStats();\r\n"
+
+"}\r\n"
+
+"};\r\n"
+
+"xhr.open(method,url,true);\r\n"
+
+"if(method=='POST')\r\n"
+"{\r\n"
+
+"xhr.setRequestHeader("
+"'Content-Type',"
+"'application/x-www-form-urlencoded');\r\n"
+
+"}\r\n"
+
+"xhr.send(data);\r\n"
+
+"}\r\n"
+
+/******** LOAD SETTINGS ********/
+
+"function loadSettings()\r\n"
+"{\r\n"
+
+"request("
+"'GET',"
+"'/settings.cgi?'+Date.now(),"
+"null,"
+
+"function(obj)\r\n"
+"{\r\n"
+
+"$('fwVersion').innerHTML=obj.fw;\r\n"
+
+"$('macAddr').innerHTML=obj.mac;\r\n"
+
+"$('staticIp').innerHTML=obj.static_ip;\r\n"
+
+"$('subnetMask').innerHTML=obj.mask;\r\n"
+
+"$('dynamicIp').innerHTML=obj.dynamic_ip;\r\n"
+
+"$('newStaticIp').value=obj.static_ip;\r\n"
+
+"$('newSubnetMask').value=obj.mask;\r\n"
+
+"$('dhcpState').checked=obj.dhcp;\r\n"
+
+"$('lastTime').innerHTML="
+"new Date().toLocaleTimeString();\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+/******** SAVE ********/
+
+"function saveSettings()\r\n"
+"{\r\n"
+
+"var ip=$('newStaticIp').value;\r\n"
+
+"var mask=$('newSubnetMask').value;\r\n"
+
+"var dhcp=$('useDhcp').checked?2:1;\r\n"
+
+"request("
+"'POST',"
+"'/settings.cgi',"
+
+"'save=1&ip='+ip+'&mask='+mask+'&dhcp='+dhcp,"
+
+"function(obj)\r\n"
+"{\r\n"
+
+"console.log('SAVE OK');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+/******** APPLY ********/
+
+"function applySettings()\r\n"
+"{\r\n"
+
+"var ip=$('newStaticIp').value;\r\n"
+"var mask=$('newSubnetMask').value;\r\n"
+"var dhcp=$('useDhcp').checked?2:1;\r\n"
+
+"request("
+"'POST',"
+"'/settings.cgi',"
+"'apply=1&ip='+ip+'&mask='+mask+'&dhcp='+dhcp,"
+
+"function(obj)\r\n"
+"{\r\n"
+
+"console.log('APPLY OK');\r\n"
+
+"setTimeout(loadSettings,500);\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+/******** REBOOT ********/
+
+"function rebootSTM32()\r\n"
+"{\r\n"
+
+"if(!confirm('Reboot STM32?'))"
+"return;\r\n"
+
+"request("
+"'POST',"
+"'/reboot.cgi',"
+"'reboot=1',"
+
+"function(obj)\r\n"
+"{\r\n"
+
+"console.log('REBOOT SENT');\r\n"
+
+"});\r\n"
+
+"}\r\n"
+
+/******** INIT ********/
+
+"function init()\r\n"
+"{\r\n"
+
+"loadSettings();\r\n"
+
+"}\r\n"
+
+"</script>\r\n"
+
+"</head>\r\n"
+
+"<body onload='init()'>\r\n"
+
+"<div id='spinner'></div>\r\n"
+
+/********* <!-- HEADER --> *************/
+
+"<div class='header'>\r\n"
+
+"<div class='title'>STM32 LED Controller</div>\r\n"
+
+"<div class='statusArea'>\r\n"
+
+"<div id='online'></div>\r\n"
+
+"<div><b>ONLINE</b></div>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+/******** <!-- SETTINGS --> ***********/
+
+"<div class='container'>\r\n"
+
+"<div class='settings'>\r\n"
+
+"<h2>Network Settings</h2>\r\n"
+
+"<div class='row'>\r\n"
+"<span>Firmware Version</span>\r\n"
+"<span id='fwVersion' class='value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+"<span>MAC Address</span>\r\n"
+"<span id='macAddr' class='value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+"<span>Static IP</span>\r\n"
+"<span id='staticIp' class='value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+"<span>Subnet Mask</span>\r\n"
+"<span id='subnetMask' class='value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+"<span>Dynamic IP</span>\r\n"
+"<span id='dynamicIp' class='value'>---</span>\r\n"
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+"<span>DHCP Enabled</span>\r\n"
+"<input type='checkbox' id='dhcpState' disabled>\r\n"
+"</div>\r\n"
+
+"<hr>\r\n"
+
+"<div class='row'>\r\n"
+"<span>New Static IP</span>\r\n"
+
+"<input "
+"id='newStaticIp' "
+"type='text' "
+"placeholder='192.168.1.100'>\r\n"
+
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+"<span>New Subnet Mask</span>\r\n"
+
+"<input "
+"id='newSubnetMask' "
+"type='text' "
+"placeholder='255.255.255.0'>\r\n"
+
+"</div>\r\n"
+
+"<div class='row'>\r\n"
+
+"<span>Use DHCP</span>\r\n"
+
+"<input "
+"type='checkbox' "
+"id='useDhcp'>\r\n"
+
+"</div>\r\n"
+
+"<div class='buttons'>\r\n"
+
+"<button "
+"class='btn green' "
+"onclick='saveSettings()'>"
+"SAVE"
+"</button>\r\n"
+
+"<button "
+"class='btn yellow' "
+"onclick='applySettings()'>"
+"APPLY"
+"</button>\r\n"
+
+"<button "
+"class='btn red' "
+"onclick='rebootSTM32()'>"
+"REBOOT STM32"
+"</button>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+"</div>\r\n"
+
+/******* <!-- FOOTER --> ********/
+
+"<div class='footer'>\r\n"
+
+"<div>"
+"OK: "
+"<span id='okCnt'>0</span>"
+"</div>\r\n"
+
+"<div>"
+"ERROR: "
+"<span id='errCnt'>0</span>"
+"</div>\r\n"
+
+"<div>"
+"PING: "
+"<span id='ping'>0 ms</span>"
+"</div>\r\n"
+
+"<div>"
+"LAST: "
+"<span id='lastTime'>---</span>"
+"</div>\r\n"
+
+"</div>\r\n"
+
+"</body>\r\n"
+
+"</html>\r\n";

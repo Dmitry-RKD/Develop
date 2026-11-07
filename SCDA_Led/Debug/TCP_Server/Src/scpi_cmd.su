@@ -1,0 +1,12 @@
+../TCP_Server/Src/scpi_cmd.c:16:15:SCPI_CmdTst	16	static
+../TCP_Server/Src/scpi_cmd.c:26:15:SCPI_CmdTstQ	16	static
+../TCP_Server/Src/scpi_cmd.c:43:15:SCPI_CmdState	16	static
+../TCP_Server/Src/scpi_cmd.c:66:15:SCPI_CmdStatus	16	static
+../TCP_Server/Src/scpi_cmd.c:78:15:SCPI_CmdGroupColor	40	static
+../TCP_Server/Src/scpi_cmd.c:124:15:SCPI_CmdGroupColorQ	48	static
+../TCP_Server/Src/scpi_cmd.c:136:15:SCPI_CmdModde	32	static
+../TCP_Server/Src/scpi_cmd.c:174:15:SCPI_CmdModdeQ	32	static
+../TCP_Server/Src/scpi_cmd.c:182:15:SCPI_CmdFlash	32	static
+../TCP_Server/Src/scpi_cmd.c:223:15:SCPI_CmdReset	16	static
+../TCP_Server/Src/scpi_cmd.c:240:15:SCPI_CmdGroupSet	80	static
+../TCP_Server/Src/scpi_cmd.c:284:9:parse_range_token_numb	40	static

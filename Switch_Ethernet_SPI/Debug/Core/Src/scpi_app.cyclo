@@ -1,0 +1,4 @@
+../Core/Src/scpi_app.c:31:8:SCPI_Write	2
+../Core/Src/scpi_app.c:42:5:SCPI_Error	1
+../Core/Src/scpi_app.c:81:6:SCPI_App_Init	1
+../Core/Src/scpi_app.c:89:6:SCPI_App_Loop	10

@@ -1,0 +1,8 @@
+../Drivers/Ethernet/wizchip_port.c:39:5:_write	24	static
+../Drivers/Ethernet/wizchip_port.c:47:6:W5500_Select	8	static
+../Drivers/Ethernet/wizchip_port.c:48:6:W5500_Unselect	8	static
+../Drivers/Ethernet/wizchip_port.c:50:9:W5500_ReadByte	24	static
+../Drivers/Ethernet/wizchip_port.c:58:6:W5500_WriteByte	16	static
+../Drivers/Ethernet/wizchip_port.c:63:6:W5500_ReadBuff	16	static
+../Drivers/Ethernet/wizchip_port.c:67:6:W5500_WriteBuff	16	static
+../Drivers/Ethernet/wizchip_port.c:90:5:W5500_Init	40	static

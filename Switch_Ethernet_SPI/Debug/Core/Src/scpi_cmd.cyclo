@@ -1,0 +1,7 @@
+../Core/Src/scpi_cmd.c:17:15:SCPI_CmdDMM	1
+../Core/Src/scpi_cmd.c:22:15:SCPI_CmdCtyp	2
+../Core/Src/scpi_cmd.c:31:15:SCPI_CmdReset	2
+../Core/Src/scpi_cmd.c:38:15:SCPI_TST	2
+../Core/Src/scpi_cmd.c:61:15:SCPI_CmdClose	9
+../Core/Src/scpi_cmd.c:100:15:SCPI_CmdOpen	9
+../Core/Src/scpi_cmd.c:139:9:parse_range_token	8

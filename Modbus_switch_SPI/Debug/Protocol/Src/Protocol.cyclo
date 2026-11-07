@@ -1,0 +1,11 @@
+../Protocol/Src/Protocol.c:25:6:RS485_StartReceive	1
+../Protocol/Src/Protocol.c:32:6:RS485_StartTrancive	1
+../Protocol/Src/Protocol.c:38:10:Protocol_CRC16	4
+../Protocol/Src/Protocol.c:53:9:Protocol_GetFrameLength	10
+../Protocol/Src/Protocol.c:79:6:Protocol_Init	1
+../Protocol/Src/Protocol.c:92:13:Protocol_SendResult	2
+../Protocol/Src/Protocol.c:112:16:Protocol_CheckFrame	4
+../Protocol/Src/Protocol.c:133:6:Protocol_Process	15
+../Protocol/Src/Protocol.c:223:6:HAL_UART_RxCpltCallback	3
+../Protocol/Src/Protocol.c:233:6:Protocol_RxByte	7
+../Protocol/Src/Protocol.c:261:6:Protocol_CheckTimeout	5

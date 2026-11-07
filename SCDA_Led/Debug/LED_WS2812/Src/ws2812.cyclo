@@ -1,0 +1,4 @@
+../LED_WS2812/Src/ws2812.c:15:6:ws2812_init	2
+../LED_WS2812/Src/ws2812.c:21:6:ws2812_pixel_rgb_to_buf_dma	12
+../LED_WS2812/Src/ws2812.c:48:6:ws2812_setting_flash	8
+../LED_WS2812/Src/ws2812.c:96:6:ws2812_update	1

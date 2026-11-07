@@ -1,0 +1,5 @@
+../Core/Src/Flash.c:10:10:SettingsCRC	2
+../Core/Src/Flash.c:20:15:SettingsFindLast	4
+../Core/Src/Flash.c:34:19:Settings_Save	6
+../Core/Src/Flash.c:73:19:Settings_Load	3
+../Core/Src/Flash.c:86:19:Settings_Check	3

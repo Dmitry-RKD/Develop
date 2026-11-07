@@ -1,0 +1,8 @@
+../Drivers/Ethernet/wizchip_port.c:39:5:_write	1
+../Drivers/Ethernet/wizchip_port.c:47:6:W5500_Select	1
+../Drivers/Ethernet/wizchip_port.c:48:6:W5500_Unselect	1
+../Drivers/Ethernet/wizchip_port.c:50:9:W5500_ReadByte	1
+../Drivers/Ethernet/wizchip_port.c:58:6:W5500_WriteByte	1
+../Drivers/Ethernet/wizchip_port.c:63:6:W5500_ReadBuff	1
+../Drivers/Ethernet/wizchip_port.c:67:6:W5500_WriteBuff	1
+../Drivers/Ethernet/wizchip_port.c:90:5:W5500_Init	6

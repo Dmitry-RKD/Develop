@@ -1,0 +1,5 @@
+../Drivers/CMSIS/Include/core_cm4.h:1938:34:__NVIC_SystemReset	4	static,ignoring_inline_asm
+../HTTP_Server/Src/http_server.c:511:6:httpServer_setup	8	static
+../HTTP_Server/Src/http_server.c:520:6:httpServerRun	16	static
+../HTTP_Server/Src/http_server.c:529:9:predefined_get_cgi_processor	24	static
+../HTTP_Server/Src/http_server.c:539:9:predefined_set_cgi_processor	120	static
