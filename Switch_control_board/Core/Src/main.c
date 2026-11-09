@@ -108,9 +108,6 @@ int main(void)
   	Error_Handler();
   if (tcp_scpi_server_init() != HAL_OK)
 	  Error_Handler();
-  HAL_GPIO_WritePin(SELECT_METER_GPIO_Port, SELECT_METER_Pin, SET);
-  HAL_Delay(100);
-  HAL_GPIO_WritePin(SELECT_METER_GPIO_Port, SELECT_METER_Pin, RESET);
   RelayMaster_Init();
   /* USER CODE END 2 */
 

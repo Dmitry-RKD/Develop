@@ -83,7 +83,7 @@ scpi_command_t scpi_commands[] = {
 // LED:GROup:MODE 1 ; LED:GROup:FLASh 1 ; LED:GROup:SET (@1) ; LED:GROup:STAte  ON
 
 HAL_StatusTypeDef tcp_scpi_server_init(void) {
-	SCPI_Init(&scpi_context, scpi_commands, &scpi_interface, scpi_units_def,"Agilent Technologies","34921A","MY53156151","2.51-2.43-2.07-1.05",
+	SCPI_Init(&scpi_context, scpi_commands, &scpi_interface, scpi_units_def,"Agilent Technologies","34980A","MY53156151","2.51-2.43-2.07-1.05",
 			tcp.rx_buf, sizeof(tcp.rx_buf), scpi_error_queue_data,SIZE_BUFFER_ERROR);
 
 	tcp.ptr_tx_buf = tcp.tx_buf;

@@ -35,8 +35,18 @@ extern UART_HandleTypeDef huart1;
 
 #define W5500_SPI hspi1
 #define MODBUS_UART		huart1
+#define MAX_SLAVE_ADDR 9
+#define RELAY_MAX_MASK_SIZE  9U
+#define RELAY_TX_BUFFER_SIZE (2U + RELAY_MAX_MASK_SIZE + 2U)
 
+#define RELAY_MAX_BOARDS       6U
+#define RELAY_MAX_COUNT 72
+#define MAX_TIMEOUT_CMD_OPEN_CLOSE 200
 
+#define RELAY_RESULT_DATA_MAX  9U
+#define RELAY_RX_BUFFER_SIZE   (7U + RELAY_RESULT_DATA_MAX)
+#define RELAY_RX_TIMEOUT       100U
+#define RELAY_MAX_RETRIES  3U
 /* --------------------------------- Ethenet Config End------------------------------------------*/
 
 /* --------------------------------- SCPI Config Begin------------------------------------------*/
@@ -69,6 +79,35 @@ typedef struct {
 #define APP_ADDR 0x08000000
 /* --------------------------------- FLASH Config End------------------------------------------*/
 
+enum {
+	CMD_RESULT = 0x00,
+	CMD_CLOSE,
+	CMD_OPEN,
+	CMD_SELF_TEST,
+	CMD_TEST_RESULT,
+	CMD_EEPROM_WRITE,
+	CMD_EEPROM_READ,
+	CMD_RESET,
+	CMD_CLOSE_ALL,
+};
+
+enum {
+	STATUS_OK = 0,
+	STATUS_BAD_CRC,
+	STATUS_BAD_CMD,
+	STATUS_BAD_LENGTH,
+	STATUS_ERROR,
+	STATUS_RX_TIMEOUT,
+	STATUS_UART_ERR,
+};
+
+enum {
+	STATUS_IDLE = 0,
+	STATUS_SENDING,
+	STATUS_RECEIVING,
+	STATUS_WATING,
+	STATUS_ERROR_TX = 8,
+};
 
 
 #endif /* INC_CONFIG_H_ */

@@ -7,7 +7,7 @@
 
 #include "RS485_protocol.h"
 
-extern UART_HandleTypeDef huart1;
+static inline uint8_t RelayMaster_GetMaskSize(uint8_t relay_count);
 
 void RS485_SetTransmitMode(void) {
     HAL_GPIO_WritePin(SELECT_IO_GPIO_Port,SELECT_IO_Pin,GPIO_PIN_SET);
@@ -27,17 +27,8 @@ HAL_StatusTypeDef RS485_Transmit(uint8_t *data, uint16_t length, uint32_t timeou
         return HAL_ERROR;
 
     RS485_SetTransmitMode();
-    HAL_StatusTypeDef status = HAL_UART_Transmit(&huart1, data, length, timeout);
-
-    if (status == HAL_OK)
-    {
-        while (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC) == RESET)
-        {
-        }
-    }
-
+    HAL_StatusTypeDef status = HAL_UART_Transmit(&MODBUS_UART, data, length, timeout);
     RS485_SetReceiveMode();
-
     return status;
 }
 
@@ -47,6 +38,19 @@ HAL_StatusTypeDef RS485_Receive( uint8_t *data, uint16_t length, uint32_t timeou
         return HAL_ERROR;
 
     RS485_SetReceiveMode();
+    return HAL_UART_Receive(&MODBUS_UART,data,length,timeout);
+}
 
-    return HAL_UART_Receive(&huart1,data,length,timeout);
+uint16_t Protocol_CRC16(const uint8_t *data, uint16_t len) {
+	uint16_t crc = 0xFFFF;
+	for (uint16_t pos = 0; pos < len; pos++) {
+		crc ^= data[pos];
+		for (uint8_t i = 0; i < 8; i++) {
+			if (crc & 1U)
+				crc = (crc >> 1) ^ 0xA001U;
+			else
+				crc >>= 1;
+		}
+	}
+	return crc;
 }

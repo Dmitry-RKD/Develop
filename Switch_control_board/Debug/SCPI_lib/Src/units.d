@@ -1,9 +1,9 @@
 SCPI_lib/Src/units.o: ../SCPI_lib/Src/units.c \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/config.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/cc.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/units.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/parser.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/units.h \
  ../SCPI_lib/Src/utils_private.h ../Core/Inc/config.h ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
@@ -30,15 +30,15 @@ SCPI_lib/Src/units.o: ../SCPI_lib/Src/units.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/utils.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/utils.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/error.h \
  ../SCPI_lib/Src/lexer_private.h
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/config.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/cc.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/units.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/parser.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/units.h:
 ../SCPI_lib/Src/utils_private.h:
 ../Core/Inc/config.h:
 ../Core/Inc/main.h:
@@ -67,7 +67,7 @@ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/unit
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/utils.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/utils.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/error.h:
 ../SCPI_lib/Src/lexer_private.h:

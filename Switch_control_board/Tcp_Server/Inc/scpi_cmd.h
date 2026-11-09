@@ -29,6 +29,4 @@ scpi_result_t SCPI_CmdOpen(scpi_t* context);
 
 void SCPI_Relay_ClearMask(void);
 
-int16_t parse_range_token (char *buffer);
-
 #endif /* INC_SCPI_CMD_H_ */

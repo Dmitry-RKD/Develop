@@ -1,12 +1,12 @@
 SCPI_lib/Src/expression.o: ../SCPI_lib/Src/expression.c \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/expression.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/config.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/cc.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/expression.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/error.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/parser.h \
  ../SCPI_lib/Src/lexer_private.h \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
  ../SCPI_lib/Src/utils_private.h ../Core/Inc/config.h ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
@@ -33,14 +33,14 @@ SCPI_lib/Src/expression.o: ../SCPI_lib/Src/expression.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/expression.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/config.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/cc.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/error.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/parser.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/expression.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/error.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/parser.h:
 ../SCPI_lib/Src/lexer_private.h:
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
 ../SCPI_lib/Src/utils_private.h:
 ../Core/Inc/config.h:
 ../Core/Inc/main.h:

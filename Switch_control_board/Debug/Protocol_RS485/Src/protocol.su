@@ -1,6 +1,10 @@
-../Protocol_RS485/Src/protocol.c:13:13:RelayMaster_Reset	8	static
-../Protocol_RS485/Src/protocol.c:17:26:RelayMaster_AddBoard	24	static
-../Protocol_RS485/Src/protocol.c:39:26:RelayMaster_DetectBoard	24	static
-../Protocol_RS485/Src/protocol.c:50:19:RelayMaster_Init	16	static
-../Protocol_RS485/Src/protocol.c:77:9:RelayMaster_GetBoardCount	4	static
-../Protocol_RS485/Src/protocol.c:82:15:RelayMaster_GetBoard	16	static
+../Protocol_RS485/Src/protocol.c:14:13:RelayMaster_Reset	8	static
+../Protocol_RS485/Src/protocol.c:18:26:RelayMaster_AddBoard	24	static
+../Protocol_RS485/Src/protocol.c:40:26:RelayMaster_DetectBoard	24	static
+../Protocol_RS485/Src/protocol.c:51:19:RelayMaster_Init	16	static
+../Protocol_RS485/Src/protocol.c:78:9:RelayMaster_GetBoardCount	4	static
+../Protocol_RS485/Src/protocol.c:83:15:RelayMaster_GetBoard	16	static
+../Protocol_RS485/Src/protocol.c:91:19:RelayMaster_SendCmdBoard	40	static
+../Protocol_RS485/Src/protocol.c:113:6:RelayMaster_SendCommands	24	static
+../Protocol_RS485/Src/protocol.c:138:9:RelayMaster_RequestResult	48	static
+../Protocol_RS485/Src/protocol.c:204:6:RelayMaster_CheckResults	32	static

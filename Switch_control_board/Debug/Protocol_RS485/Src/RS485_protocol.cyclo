@@ -1,5 +1,6 @@
 ../Protocol_RS485/Src/RS485_protocol.c:12:6:RS485_SetTransmitMode	1
 ../Protocol_RS485/Src/RS485_protocol.c:16:6:RS485_SetReceiveMode	1
 ../Protocol_RS485/Src/RS485_protocol.c:20:6:RS485_Init	1
-../Protocol_RS485/Src/RS485_protocol.c:24:19:RS485_Transmit	5
-../Protocol_RS485/Src/RS485_protocol.c:44:19:RS485_Receive	3
+../Protocol_RS485/Src/RS485_protocol.c:24:19:RS485_Transmit	3
+../Protocol_RS485/Src/RS485_protocol.c:35:19:RS485_Receive	3
+../Protocol_RS485/Src/RS485_protocol.c:44:10:Protocol_CRC16	4

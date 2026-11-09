@@ -1,6 +1,6 @@
 Protocol_RS485/Src/RS485_protocol.o: \
  ../Protocol_RS485/Src/RS485_protocol.c \
- C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h \
  ../Core/Inc/main.h ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h \
@@ -25,8 +25,11 @@ Protocol_RS485/Src/RS485_protocol.o: \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_i2c.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
- ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
-C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h:
+ ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
+ ../Core/Inc/Config.h ../Core/Inc/main.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Protocol_RS485/Inc/protocol.h \
+ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:
@@ -53,3 +56,7 @@ C:/Users/Dmitry/Desktop/Project/Work_mode/Switch_control_board/Protocol_RS485/In
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
+../Core/Inc/Config.h:
+../Core/Inc/main.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Protocol_RS485/Inc/protocol.h:
+C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Protocol_RS485/Inc/RS485_protocol.h:
