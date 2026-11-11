@@ -114,13 +114,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  Protocol_CheckTimeout();
-//	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, RESET);
-//	HAL_Delay(1000);
-//	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, SET);
-//	HAL_UART_Transmit(&huart1, "WORK", sizeof("WORK"),500);
-//	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, RESET);
-	HAL_Delay(500);
+	Protocol_CheckTimeout();
 	  if (Info.rx_complete)
 		  Protocol_Process();
   }

@@ -20,6 +20,7 @@ Protocol_Info_t Info;
 
 static uint8_t uart_rx_byte;
 static uint32_t rx_last_time_tick = 0;
+static uint32_t timer[2];
 
 /* перевод RS485 в режим приема и вкл приема 1 байта */
 void RS485_StartReceive(void) {
@@ -32,6 +33,7 @@ void RS485_StartReceive(void) {
 void RS485_StartTrancive(uint8_t *data, uint8_t len) {
 	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, SET);
     HAL_UART_Transmit(MODBUS_UART,data,len, 100 );
+	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, RESET);
 }
 
 /* Расчет контрольной суммы */
@@ -66,9 +68,9 @@ uint8_t Protocol_GetFrameLength(uint8_t cmd) {
 		return 4 + MASK_BUFFER_SIZE;
 	case CMD_EEPROM_READ:
 		return 6;
-	case CMD_CLOSE_ALL:
-		return 4;
 	case CMD_RESET:
+		return 4;
+	case CMD_GET_STATE_RELAY:
 		return 4;
 	default:
 		return 0;
@@ -147,6 +149,7 @@ void Protocol_Process(void) {
 			Info.last_cmd = received_cmd;
 			Info.last_status = STATUS_OK;
 			Info.result_len = 0;
+			timer[1] = HAL_GetTick();
 			break;
 
 		case CMD_OPEN:
@@ -184,19 +187,20 @@ void Protocol_Process(void) {
 			Info.result_len = 0;
 			break;
 
-		case CMD_CLOSE_ALL:
-			Relay_CloseAll();
-			Info.last_cmd = received_cmd;
-			Info.last_status = STATUS_OK;
-			Info.result_len = 0;
-			break;
-
 		case CMD_RESET:
 			Relay_init();
 			Info.last_cmd = received_cmd;
 			Info.last_status = STATUS_OK;
 			Info.result_len = 0;
 			break;
+
+		case CMD_GET_STATE_RELAY:
+			Info.last_cmd = received_cmd;
+			Info.last_status = STATUS_OK;
+			Update_statte_relay(relay_nuber_state);
+			memcpy(Info.result_data,relay_nuber_state,MASK_BUFFER_SIZE);
+			Info.result_len = MASK_BUFFER_SIZE;
+			Protocol_SendResult();
 
 		default:
 			Info.last_cmd = received_cmd;
@@ -243,6 +247,7 @@ void Protocol_RxByte(uint8_t byte) {
 
 	Info.rx_buffer[Info.rx_len++] = byte;
 	if (Info.rx_len == 2) {
+		timer[0] = HAL_GetTick();
 		Info.cmd = Info.rx_buffer[1];
 		Info.rx_expected = 	Protocol_GetFrameLength(Info.cmd);
 		if (Info.rx_expected == 0) {
@@ -254,8 +259,9 @@ void Protocol_RxByte(uint8_t byte) {
 	if (Info.rx_expected != 0 && Info.rx_len == Info.rx_expected) {
 		Info.rx_complete = 1;
 	}
-	HAL_UART_Receive_IT(MODBUS_UART, &uart_rx_byte, 1);
 	rx_last_time_tick = HAL_GetTick();
+	HAL_UART_Receive_IT(MODBUS_UART, &uart_rx_byte, 1);
+
 }
 
 void Protocol_CheckTimeout(void) {

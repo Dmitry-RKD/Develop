@@ -24,10 +24,10 @@ Relay/Src/Relay.o: ../Relay/Src/Relay.c ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Working_projects/Modbus_switch_SPI/Relay/Inc/Relay.h \
+ C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Relay/Inc/Relay.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Working_projects/Modbus_switch_SPI/Modbus/Inc/Modbus.h \
- C:/Users/VirtWin10/Desktop/Home_mode/Working_projects/Modbus_switch_SPI/Relay/Inc/Relay_map.h
+ C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Modbus/Inc/Modbus.h \
+ C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Relay/Inc/Relay_map.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:
@@ -54,8 +54,8 @@ Relay/Src/Relay.o: ../Relay/Src/Relay.c ../Core/Inc/main.h \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Working_projects/Modbus_switch_SPI/Relay/Inc/Relay.h:
+C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Relay/Inc/Relay.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Working_projects/Modbus_switch_SPI/Modbus/Inc/Modbus.h:
-C:/Users/VirtWin10/Desktop/Home_mode/Working_projects/Modbus_switch_SPI/Relay/Inc/Relay_map.h:
+C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Modbus/Inc/Modbus.h:
+C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Relay/Inc/Relay_map.h:

@@ -42,7 +42,7 @@ enum {
 	CMD_EEPROM_WRITE,
 	CMD_EEPROM_READ,
 	CMD_RESET,
-	CMD_CLOSE_ALL,
+	CMD_GET_STATE_RELAY,
 };
 
 enum {
@@ -56,5 +56,5 @@ enum {
 
 #define RX_BUF_SIZE 100
 #define TX_BUF_SIZE 100
-#define PROTOCOL_RX_TIMEOUT_MS 10
+#define PROTOCOL_RX_TIMEOUT_MS 30
 #endif /* INC_CONFIG_H_ */

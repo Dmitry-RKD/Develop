@@ -10,9 +10,11 @@
 
 uint8_t relay_state[MASK_BUFFER_SIZE] = {0,};
 uint8_t relay_outputs[MASK_BUFFER_SIZE] = {0,};
+uint8_t relay_nuber_state[MASK_BUFFER_SIZE] = {0,};
 uint8_t relay_count[RELAY_COUNT] = {0,};
 
 void Relay_mask_apply (uint8_t cmd);
+void Update_statte_relay(uint8_t *relay);
 
 void Reverse_relay_bit (uint8_t *data, uint8_t len) {
 	for (uint8_t i = 0; i< len/2 ;i++) {
@@ -105,6 +107,23 @@ void Relay_mask_apply (uint8_t cmd) {
 	}
 }
 
+void Update_statte_relay(uint8_t *relay) {
+	uint8_t index = 0;
+	uint8_t mask = 0;
+	uint8_t count = 0;
+	for (uint8_t i = 0; i < MASK_BUFFER_SIZE; i++) {
+		for (uint8_t j = 0; j < 8; j++) {
+			index = relay_map[count].byte;
+			mask = relay_map[count].mask;
+//			relay_nuber_state[i] = (relay_nuber_state[i] & ~(1 << j))|((relay_outputs[index] >> mask) & 1) << j;
+			relay_nuber_state[i] =  (relay_outputs[index] & mask) ? relay_nuber_state[i]|(1<<j) : relay_nuber_state[i]&~(1<<j);
+			if (count == RELAY_COUNT-1)
+				return ;
+			count++;
+		}
+	}
+}
+
 HAL_StatusTypeDef Self_Test_ShiftReg(void) {
 	RESET_MR_HC595;
 	SET_MR_HC595;
@@ -123,17 +142,4 @@ HAL_StatusTypeDef Self_Test_ShiftReg(void) {
 		SET_MR_HC595;
 		return HAL_ERROR;
 	}
-}
-
-void Relay_CloseAll(void) {
-	memset(relay_outputs, 0xFF, sizeof(relay_outputs));
-	HAL_SPI_Transmit(HC595_SPI, relay_outputs, MASK_BUFFER_SIZE, DELAY_MS_74HC595);
-	Update_Data();
-	HAL_Delay(10);
-	RESET_OE_HC595;
-	HAL_Delay(10);
-//	SET_OE_HC595;
-	RESET_MR_HC595;
-	HAL_Delay(10 );
-	SET_MR_HC595;
 }

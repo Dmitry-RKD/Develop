@@ -30,10 +30,12 @@ HAL_StatusTypeDef CMD_set_relay(uint8_t cmd, uint8_t *mask, uint8_t len);
 void set_relay_bit(uint8_t *Relay_buffer, uint8_t *number, uint8_t state);
 uint8_t Get_state_relay(uint8_t number_relay);
 HAL_StatusTypeDef Self_Test_ShiftReg(void);
+void Update_statte_relay(uint8_t *relay);
 
 
 
 extern uint8_t relay_state[MASK_BUFFER_SIZE];
 extern uint8_t relay_outputs[MASK_BUFFER_SIZE];
 extern uint8_t relay_count[RELAY_COUNT];
+extern uint8_t relay_nuber_state[MASK_BUFFER_SIZE];
 #endif /* INC_RELAY_H_ */
