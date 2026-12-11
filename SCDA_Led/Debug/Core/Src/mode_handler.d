@@ -1,6 +1,6 @@
 Core/Src/mode_handler.o: ../Core/Src/mode_handler.c \
  ../Core/Inc/mode_handler.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h \
  ../Core/Inc/main.h ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h \
@@ -31,9 +31,9 @@ Core/Src/mode_handler.o: ../Core/Src/mode_handler.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h ../Core/Inc/Config.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h
 ../Core/Inc/mode_handler.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -67,4 +67,4 @@ C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Core/Inc/Config.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h:

@@ -1,5 +1,5 @@
 HTTP_Server/Src/parsers.o: ../HTTP_Server/Src/parsers.c \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/HTTP_Server/Inc/parsers.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/HTTP_Server/Inc/parsers.h \
  ../Core/Inc/main.h ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h \
@@ -29,13 +29,13 @@ HTTP_Server/Src/parsers.o: ../HTTP_Server/Src/parsers.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_conf.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/W5500/w5500.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_port.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_conf.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/W5500/w5500.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_port.h \
  ../Core/Inc/Flash.h ../Core/Inc/Config.h
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/HTTP_Server/Inc/parsers.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/HTTP_Server/Inc/parsers.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -66,11 +66,11 @@ C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/HTTP_Server/Inc/parsers.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_conf.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/W5500/w5500.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_port.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/W5500/w5500.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_port.h:
 ../Core/Inc/Flash.h:
 ../Core/Inc/Config.h:

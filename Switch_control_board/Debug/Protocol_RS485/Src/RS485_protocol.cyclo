@@ -3,4 +3,5 @@
 ../Protocol_RS485/Src/RS485_protocol.c:20:6:RS485_Init	1
 ../Protocol_RS485/Src/RS485_protocol.c:24:19:RS485_Transmit	3
 ../Protocol_RS485/Src/RS485_protocol.c:35:19:RS485_Receive	3
-../Protocol_RS485/Src/RS485_protocol.c:44:10:Protocol_CRC16	4
+../Protocol_RS485/Src/RS485_protocol.c:42:10:Protocol_CRC16	4
+../Protocol_RS485/Src/RS485_protocol.c:56:19:RS485_Cmd_TransmitReceive	2

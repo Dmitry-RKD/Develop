@@ -29,11 +29,11 @@ SCPI_lib/Src/utils.o: ../SCPI_lib/Src/utils.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/config.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/cc.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/utils.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/config.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/cc.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/utils.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h
 ../SCPI_lib/Src/utils_private.h:
 ../Core/Inc/config.h:
 ../Core/Inc/main.h:
@@ -66,8 +66,8 @@ SCPI_lib/Src/utils.o: ../SCPI_lib/Src/utils.c \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/config.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/cc.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/utils.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/config.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/cc.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/utils.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h:

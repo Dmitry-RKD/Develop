@@ -26,7 +26,7 @@ Drivers/Ethernet/wizchip_conf.o: ../Drivers/Ethernet/wizchip_conf.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
  ../Drivers/Ethernet/W5500/w5500.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_conf.h
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/wizchip_conf.h
 ../Drivers/Ethernet/wizchip_conf.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
@@ -56,4 +56,4 @@ Drivers/Ethernet/wizchip_conf.o: ../Drivers/Ethernet/wizchip_conf.c \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
 ../Drivers/Ethernet/W5500/w5500.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:

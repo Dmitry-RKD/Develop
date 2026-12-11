@@ -75,8 +75,8 @@ all: main-build
 main-build: SCDA_Led.elf secondary-outputs
 
 # Tool invocations
-SCDA_Led.elf SCDA_Led.map: $(OBJS) $(USER_OBJS) C:\Users\VirtWin10\Desktop\Home_mode\SCDA_Led\STM32F411RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "SCDA_Led.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\VirtWin10\Desktop\Home_mode\SCDA_Led\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="SCDA_Led.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+SCDA_Led.elf SCDA_Led.map: $(OBJS) $(USER_OBJS) C:\Users\VirtWin10\Desktop\Test_version_develop\SCDA_Led\STM32F411RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "SCDA_Led.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\VirtWin10\Desktop\Test_version_develop\SCDA_Led\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="SCDA_Led.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

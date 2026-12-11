@@ -28,6 +28,7 @@ Drivers/Ethernet/DHCP \
 Drivers/Ethernet/W5500 \
 Drivers/Ethernet \
 Drivers/STM32F1xx_HAL_Driver/Src \
+MCP3422/Src \
 Protocol_RS485/Src \
 SCPI_lib/Src \
 Tcp_Server/Src \

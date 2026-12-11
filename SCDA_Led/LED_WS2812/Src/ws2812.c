@@ -19,14 +19,13 @@ void ws2812_init(void){
 }
 
 void ws2812_pixel_rgb_to_buf_dma(uint8_t Rpixel, uint8_t Gpixel, uint8_t Bpixel, uint16_t posX) {
-
 	volatile uint16_t i;
-	if (posX > 7 && posX < 16)
-		posX = 16 - (posX - 7);
-	else if (posX > 23 && posX < 32)
-		posX = 32 - (posX - 23);
-	else if (posX > 42 && posX < 54)
-		posX = 54 - (posX - 42);
+	if (posX >= 0 && posX <= 7)
+		posX = 7 - (posX );
+	else if (posX >= 16 && posX <= 23)
+		posX = 23 - (posX - 16);
+	else if (posX >= 32 && posX <= 42)
+		posX = 42 - (posX - 32);
 	posX *= LEDS_GRUP;
 	for (uint16_t j = posX; j < posX + LEDS_GRUP; j++) {
 		for (i = 0; i < 8; i++) {
@@ -94,7 +93,20 @@ void ws2812_setting_flash(_State_led *data) {
 
 
 void ws2812_update (void) {
+	HAL_DMA_StateTypeDef state;
+	state = HAL_DMA_GetState(&CH_WS2812);
+	if (state == HAL_DMA_STATE_BUSY) {
+		for (uint8_t i = 0; i < 100; i++) {
+			state = HAL_DMA_GetState(&CH_WS2812);
+			if (state == HAL_DMA_STATE_READY)
+				break;
+			HAL_Delay(5);
+		}
+	}
+	if (state != HAL_DMA_STATE_READY)
+		return;
 	  HAL_TIM_PWM_Start_DMA(&TIM_WS2812,TIM_CH_WS2812,(uint32_t*)&BUF_DMA,ARRAY_LEN);
+	  HAL_Delay(20);
 }
 
 

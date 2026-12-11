@@ -24,6 +24,8 @@
 "./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.o"
 "./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_spi.o"
 "./Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.o"
+"./MCP3422/Src/MCP3422.o"
+"./Protocol_RS485/Src/OM_402UNI.o"
 "./Protocol_RS485/Src/RS485_protocol.o"
 "./Protocol_RS485/Src/protocol.o"
 "./SCPI_lib/Src/error.o"

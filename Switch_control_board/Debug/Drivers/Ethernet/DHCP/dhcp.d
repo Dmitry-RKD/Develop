@@ -1,6 +1,6 @@
 Drivers/Ethernet/DHCP/dhcp.o: ../Drivers/Ethernet/DHCP/dhcp.c \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/socket.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/socket.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
@@ -27,11 +27,11 @@ Drivers/Ethernet/DHCP/dhcp.o: ../Drivers/Ethernet/DHCP/dhcp.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/W5500/w5500.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/W5500/w5500.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/wizchip_conf.h \
  ../Drivers/Ethernet/DHCP/dhcp.h
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/socket.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/socket.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
@@ -59,6 +59,6 @@ C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_co
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/W5500/w5500.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/W5500/w5500.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/Drivers/Ethernet/wizchip_conf.h:
 ../Drivers/Ethernet/DHCP/dhcp.h:

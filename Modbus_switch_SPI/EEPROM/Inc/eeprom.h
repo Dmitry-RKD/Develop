@@ -12,19 +12,6 @@
 #include "Config.h"
 #include <stdint.h>
 
-/*
- * AT24C16C:
- *   Capacity:       2048 bytes
- *   Page size:      16 bytes
- *   I2C base address in HAL format: 0xA0 (7-bit 0x50 shifted left)
- *
- * The project must define:
- *   AT24Cxx_I2C  - I2C handle, for example &hi2c1
- *   AT24Cxx_ADR  - 0xA0 when A0/A1/A2 pins are connected to GND
- *   RELAY_COUNT  - number of relays (72 for this project)
- *   FIRMWARE_VERSION or FRIMWARE_VERSION - firmware version string
- */
-
 typedef struct {
 	char *firmware_version;
 	uint32_t factory_number;

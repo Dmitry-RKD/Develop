@@ -36,8 +36,6 @@ HAL_StatusTypeDef RS485_Receive( uint8_t *data, uint16_t length, uint32_t timeou
 {
     if (data == NULL || length == 0)
         return HAL_ERROR;
-
-    RS485_SetReceiveMode();
     return HAL_UART_Receive(&MODBUS_UART,data,length,timeout);
 }
 
@@ -53,4 +51,14 @@ uint16_t Protocol_CRC16(const uint8_t *data, uint16_t len) {
 		}
 	}
 	return crc;
+}
+
+HAL_StatusTypeDef RS485_Cmd_TransmitReceive(uint8_t *tx, uint16_t len, uint8_t *rx) {
+	HAL_StatusTypeDef status;
+	status = RS485_Transmit(tx, len, DEFAULT_TIMEOUT);
+	status = RS485_Receive(rx, 3, DEFAULT_TIMEOUT);
+	if (status != HAL_OK)
+		return status;
+	status = RS485_Receive(rx+3, rx[2]+2, DEFAULT_TIMEOUT);
+	return status;
 }

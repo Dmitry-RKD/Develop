@@ -1,8 +1,8 @@
 SCPI_lib/Src/fifo.o: ../SCPI_lib/Src/fifo.c \
  ../SCPI_lib/Src/fifo_private.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/config.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/cc.h \
  ../SCPI_lib/Src/utils_private.h ../Core/Inc/config.h ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
@@ -30,9 +30,9 @@ SCPI_lib/Src/fifo.o: ../SCPI_lib/Src/fifo.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
 ../SCPI_lib/Src/fifo_private.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/config.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/cc.h:
 ../SCPI_lib/Src/utils_private.h:
 ../Core/Inc/config.h:
 ../Core/Inc/main.h:

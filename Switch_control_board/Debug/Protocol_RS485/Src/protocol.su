@@ -7,4 +7,6 @@
 ../Protocol_RS485/Src/protocol.c:91:19:RelayMaster_SendCmdBoard	40	static
 ../Protocol_RS485/Src/protocol.c:113:6:RelayMaster_SendCommands	24	static
 ../Protocol_RS485/Src/protocol.c:138:9:RelayMaster_RequestResult	48	static
-../Protocol_RS485/Src/protocol.c:204:6:RelayMaster_CheckResults	32	static
+../Protocol_RS485/Src/protocol.c:205:6:RelayMaster_CheckResults	32	static
+../Protocol_RS485/Src/protocol.c:245:19:GetState_Relay	48	static
+../Protocol_RS485/Src/protocol.c:291:6:FloatToStr	64	static

@@ -9,4 +9,4 @@
 ../TCP_Server/Src/scpi_cmd.c:182:15:SCPI_CmdFlash	12
 ../TCP_Server/Src/scpi_cmd.c:223:15:SCPI_CmdReset	1
 ../TCP_Server/Src/scpi_cmd.c:240:15:SCPI_CmdGroupSet	9
-../TCP_Server/Src/scpi_cmd.c:284:9:parse_range_token_numb	9
+../TCP_Server/Src/scpi_cmd.c:285:9:parse_range_token_numb	9

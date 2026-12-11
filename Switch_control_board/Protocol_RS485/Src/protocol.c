@@ -15,7 +15,8 @@ static void RelayMaster_Reset(void) {
     memset(&relay_system, 0, sizeof(relay_system));
 }
 
-static HAL_StatusTypeDef RelayMaster_AddBoard(uint8_t address, uint8_t relay_count){
+static HAL_StatusTypeDef RelayMaster_AddBoard(uint8_t address, uint8_t relay_count) {
+
     if (relay_system.board_count >= RELAY_MAX_BOARDS)
         return HAL_ERROR;
 
@@ -23,7 +24,6 @@ static HAL_StatusTypeDef RelayMaster_AddBoard(uint8_t address, uint8_t relay_cou
         return HAL_ERROR;
 
     RelayBoard_t *board = &relay_system.boards[relay_system.board_count];
-
     memset(board, 0, sizeof(RelayBoard_t));
 
     board->address = address;
@@ -60,7 +60,7 @@ HAL_StatusTypeDef RelayMaster_Init(void) {
 //                break;
 //        }
     }
-    uint8_t addr = 3;
+    uint8_t addr = 1;
 
     RelayMaster_DetectBoard(addr);
 //    relay_system.board_count++;
@@ -140,7 +140,7 @@ uint8_t RelayMaster_RequestResult(RelayBoard_t *board) {
         return STATUS_UART_ERR;
 
     uint8_t tx_buffer[4];
-    uint8_t rx_buffer[RELAY_RX_BUFFER_SIZE];
+    uint8_t rx_buffer[RELAY_RX_BUFFER_SIZE] = {0,};
 
     tx_buffer[0] = board->address;
     tx_buffer[1] = CMD_RESULT;
@@ -149,16 +149,17 @@ uint8_t RelayMaster_RequestResult(RelayBoard_t *board) {
 
     tx_buffer[2] = (uint8_t)crc;
     tx_buffer[3] = (uint8_t)(crc >> 8);
-
+    HAL_Delay(15);
     // Отправляем запрос
-    if (RS485_Transmit(tx_buffer,sizeof(tx_buffer),RELAY_RX_TIMEOUT) != HAL_OK)
+    if (RS485_Transmit(tx_buffer,4,RELAY_RX_TIMEOUT) != HAL_OK)
         return STATUS_UART_ERR;
 
+//    HAL_StatusTypeDef status = HAL_UART_Receive(&MODBUS_UART, rx_buffer, 7, 2000);
+    HAL_StatusTypeDef status = RS485_Receive(rx_buffer,7,1000);
 
-    HAL_StatusTypeDef status = RS485_Receive(rx_buffer,5,RELAY_RX_TIMEOUT);
-
-    if (status == HAL_TIMEOUT)
+    if (status == HAL_TIMEOUT) {
         return STATUS_RX_TIMEOUT;
+    }
 
     if (status != HAL_OK)
         return STATUS_UART_ERR;
@@ -178,12 +179,12 @@ uint8_t RelayMaster_RequestResult(RelayBoard_t *board) {
     if (data_len > RELAY_RESULT_DATA_MAX)
         return STATUS_BAD_LENGTH;
 
-    status = RS485_Receive(&rx_buffer[5],data_len + 2U, RELAY_RX_TIMEOUT);
-    if (status == HAL_TIMEOUT)
-        return 	STATUS_RX_TIMEOUT;
-
-    if (status != HAL_OK)
-        return STATUS_UART_ERR;
+//    status = RS485_Receive(&rx_buffer[5],data_len + 2U, RELAY_RX_TIMEOUT);
+//    if (status == HAL_TIMEOUT)
+//        return 	STATUS_RX_TIMEOUT;
+//
+//    if (status != HAL_OK)
+//        return STATUS_UART_ERR;
 
     uint8_t frame_size = 7U + data_len;
 
@@ -239,4 +240,93 @@ void RelayMaster_CheckResults(RelaySystem_t *system) {
                 board->status = STATUS_ERROR_TX;
         }
     }
+}
+
+HAL_StatusTypeDef GetState_Relay(RelayBoard_t *board) {
+
+	uint8_t tx_buffer[4];
+	uint8_t rx_buffer[RELAY_RX_BUFFER_SIZE] = { 0, };
+
+	tx_buffer[0] = board->address;
+	tx_buffer[1] = CMD_GET_STATE_RELAY;
+
+	uint16_t crc = Protocol_CRC16(tx_buffer, 2);
+
+	tx_buffer[2] = (uint8_t) crc;
+	tx_buffer[3] = (uint8_t) (crc >> 8);
+
+    if (RS485_Transmit(tx_buffer,4,RELAY_RX_TIMEOUT) != HAL_OK)
+        return STATUS_UART_ERR;
+
+    HAL_StatusTypeDef status = RS485_Receive(rx_buffer,16,1000);
+
+    if (status == HAL_TIMEOUT) {
+        board->status = STATUS_RX_TIMEOUT;
+        return HAL_ERROR;
+    }
+
+    if (rx_buffer[0] != board->address) {
+    	board->status = STATUS_ERROR;
+        return HAL_ERROR;
+    }
+
+    if (rx_buffer[2] != board->cmd) {
+    	board->status = STATUS_BAD_CMD;
+        return HAL_ERROR;
+	}
+
+    	uint8_t data_len = rx_buffer[4];
+        uint8_t frame_size = 7U + data_len;
+        uint16_t crc_received = (uint16_t)rx_buffer[frame_size - 2U] | ((uint16_t)rx_buffer[frame_size - 1U] << 8);
+        uint16_t crc_calculated = Protocol_CRC16(rx_buffer, frame_size - 2U);
+
+        if (crc_received != crc_calculated) {
+        	board->status = STATUS_BAD_CRC;
+            return HAL_ERROR;
+        }
+	memcpy(board->relay_state,&rx_buffer[5],9);
+    return HAL_OK;
+}
+
+void FloatToStr(float value, char *buffer, uint8_t precision) {
+    char temp[16];
+    uint8_t i = 0;
+    uint8_t pos = 0;
+
+    if (precision > 6)
+        precision = 6;
+
+    if (value < 0.0f) {
+        buffer[pos++] = '-';
+        value = -value;
+    }
+
+    float rounding = 0.5f;
+
+    for (uint8_t j = 0; j < precision; j++)
+        rounding /= 10.0f;
+
+    value += rounding;
+    uint32_t integer = (uint32_t)value;
+    float fraction = value - (float)integer;
+    do {
+        temp[i++] = '0' + (integer % 10);
+        integer /= 10;
+    }
+    while (integer > 0);
+
+    while (i > 0)
+        buffer[pos++] = temp[--i];
+
+    if (precision > 0) {
+
+        buffer[pos++] = '.';
+        for (uint8_t j = 0; j < precision; j++) {
+            fraction *= 10.0f;
+            uint8_t digit = (uint8_t)fraction;
+            buffer[pos++] = '0' + digit;
+            fraction -= digit;
+        }
+    }
+    buffer[pos] = '\0';
 }

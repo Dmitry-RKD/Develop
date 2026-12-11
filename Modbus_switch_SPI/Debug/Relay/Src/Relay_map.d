@@ -1,5 +1,5 @@
 Relay/Src/Relay_map.o: ../Relay/Src/Relay_map.c \
- C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Relay/Inc/Relay_map.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Relay/Inc/Relay_map.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
@@ -26,7 +26,7 @@ Relay/Src/Relay_map.o: ../Relay/Src/Relay_map.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
-C:/Users/VirtWin10/Desktop/Commutattor/Modbus_switch_SPI/Relay/Inc/Relay_map.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Relay/Inc/Relay_map.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:

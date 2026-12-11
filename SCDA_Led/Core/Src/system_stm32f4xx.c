@@ -191,7 +191,7 @@ void SystemInit(void)
   *         to update SystemCoreClock variable value. Otherwise, any configuration
   *         based on this variable will be incorrect.         
   *     
-  * @note   - The system frequency computed by this function is not the real 
+  * @note   - The system frequency compuked by this function is not the real
   *           frequency in the chip. It is calculated based on the predefined 
   *           constant and the selected clock source:
   *             

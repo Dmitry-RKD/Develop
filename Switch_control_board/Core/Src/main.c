@@ -28,11 +28,13 @@
 #include <tcp_scpi_server.h>
 #include "RS485_protocol.h"
 #include "protocol.h"
+#include "OM_402UNI.h"
+#include "MCP3422.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
+uint8_t count_for_vasiy[10]={0,};
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -53,7 +55,7 @@ SPI_HandleTypeDef hspi1;
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
-
+uint32_t timer_meas[2] = {0,0};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -63,7 +65,7 @@ static void MX_I2C1_Init(void);
 static void MX_SPI1_Init(void);
 static void MX_USART1_UART_Init(void);
 /* USER CODE BEGIN PFP */
-
+static void Init_time(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -106,9 +108,17 @@ int main(void)
   /* USER CODE BEGIN 2 */
   if (W5500_Init() !=HAL_OK)
   	Error_Handler();
+
   if (tcp_scpi_server_init() != HAL_OK)
 	  Error_Handler();
+
   RelayMaster_Init();
+//  SWITCH_ON_EXT_MEAS;
+  OM402_Init(&om402, OM_402UNI_ADDR);
+  Init_time();
+  MCP3422_Status status = MCP3422_Init(&mcp3422, &hi2c1, MCP3422_ADDRESS);
+  if (status != MCP3422_OK)
+	  mcp3422.active = 1;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -243,6 +253,7 @@ static void MX_USART1_UART_Init(void)
 
   /* USER CODE BEGIN USART1_Init 0 */
 
+
   /* USER CODE END USART1_Init 0 */
 
   /* USER CODE BEGIN USART1_Init 1 */
@@ -315,7 +326,9 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+static void Init_time(void) {
+	timer_meas[0] = HAL_GetTick();
+}
 /* USER CODE END 4 */
 
 /**
@@ -325,6 +338,9 @@ static void MX_GPIO_Init(void)
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
+	HAL_Delay(1000);
+	NVIC_SystemReset();
+  __disable_irq();
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
   while (1)

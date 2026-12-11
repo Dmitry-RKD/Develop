@@ -1,5 +1,5 @@
 MUX_HC40__/Src/MUX_74HC4051.o: ../MUX_HC40__/Src/MUX_74HC4051.c \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h \
  ../Core/Inc/main.h ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h \
@@ -30,7 +30,7 @@ MUX_HC40__/Src/MUX_74HC4051.o: ../MUX_HC40__/Src/MUX_74HC4051.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/MUX_HC40__/Inc/MUX_74HC4051.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
