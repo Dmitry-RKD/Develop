@@ -39,12 +39,12 @@ typedef struct
 
 
 
-typedef struct
-{
+typedef struct {
     RelayBoard_t boards[RELAY_MAX_BOARDS];
     uint8_t board_count;
     uint8_t initialized;
 } RelaySystem_t;
+
 
 extern RelaySystem_t relay_system;
 
@@ -58,5 +58,8 @@ void RelayMaster_SendCommands(RelaySystem_t *system);
 void RelayMaster_CheckResults(RelaySystem_t *system);
 uint8_t RelayMaster_RequestResult(RelayBoard_t *board);
 void RelayMaster_CheckResults(RelaySystem_t *system);
+HAL_StatusTypeDef GetState_Relay(RelayBoard_t *board);
+void FloatToStr(float value, char *buffer, uint8_t precision) ;
+
 
 #endif /* INC_PROTOCOL_H_ */

@@ -10,6 +10,34 @@
 
 #include "main.h"
 
+extern uint8_t count_for_vasiy[10];
+
+/* ------------------------------ OM402UNI Begin-------------------------------------------------------------*/
+#define OM402_TX_BUFFER_SIZE    32
+#define OM402_RX_BUFFER_SIZE    64
+#define OM_402UNI_ADDR 11
+#define OM402_TIMEOUT          200
+#define DEFAULT_TIMEOUT 100
+#define OM402_MAX_RETRIES      3
+#define DECIMAL_PLACES  10
+#define COUNT_REPEAT 20
+/* ------------------------------ OM402UNI end-------------------------------------------------------------*/
+
+/* ------------------------------ MCP3422 Begin-------------------------------------------------------------*/
+#define MCP3422_ADDRESS       (0x69U << 1)
+#define MCP3422_I2C_TIMEOUT_MS   100U
+#define MCP3422_CONVERSION_TIMEOUT_MS 400U
+#define MEAS_CURRENT_MA 2.0f
+#define MEAS_REF_VOLTAGE 2.048f
+#define CFG_RDY  0x80U
+#define CFG_MODE 0x10U
+/* ------------------------------ MCP3422 end-------------------------------------------------------------*/
+
+/* ------------------------------ Macros Config Begin-------------------------------------------------------------*/
+#define SWITCH_ON_EXT_MEAS HAL_GPIO_WritePin(SELECT_METER_GPIO_Port, SELECT_METER_Pin,SET);
+#define SWITCH_ON_INT_MEAS HAL_GPIO_WritePin(SELECT_METER_GPIO_Port, SELECT_METER_Pin,RESET);
+
+/* ------------------------------ Macros Config end-------------------------------------------------------------*/
 
 /* --------------------------------- Ethernet Config Begin ------------ -----------------------------*/
 
@@ -53,7 +81,6 @@ extern UART_HandleTypeDef huart1;
 #define SIZE_SCPI_BUFFER 1024
 #define SIZE_BUFFER_ERROR 64
 
-
 /* --------------------------------- SCPI Config End------------------------------------------*/
 
 /*----------------------------------- Structurs -----------------------------------------------*/
@@ -88,7 +115,7 @@ enum {
 	CMD_EEPROM_WRITE,
 	CMD_EEPROM_READ,
 	CMD_RESET,
-	CMD_CLOSE_ALL,
+	CMD_GET_STATE_RELAY,
 };
 
 enum {
@@ -109,5 +136,9 @@ enum {
 	STATUS_ERROR_TX = 8,
 };
 
+enum {
+	DEVICE_MEAS_INT = 0,
+	DEVICE_MEAS_EXT,
+};
 
 #endif /* INC_CONFIG_H_ */

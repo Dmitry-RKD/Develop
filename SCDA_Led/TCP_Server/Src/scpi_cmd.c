@@ -238,7 +238,7 @@ scpi_result_t SCPI_CmdReset(scpi_t* context) {
 }
 
 scpi_result_t SCPI_CmdGroupSet (scpi_t *context) {
-	char buffer[COUNT_CHECK_SOCKET + 5];
+	char buffer[512];
 	uint8_t numb = 0;
 	State_mode.ready = 0;
 	State_mode.count_SEQ = 0;
@@ -246,8 +246,9 @@ scpi_result_t SCPI_CmdGroupSet (scpi_t *context) {
 	State_mode.flag_err =  0;
 	while (SCPI_Parameter(context, &param, false)) {
 		if (param.type == SCPI_TOKEN_PROGRAM_EXPRESSION && param.len > 2) {
-			if (*(param.ptr + 1) == '@')
+			if (*(param.ptr + 1) == '@') {
 				memcpy(buffer, param.ptr + 2, param.len - 2);
+			}
 			else
 				memcpy(buffer, param.ptr + 1, param.len - 2);
 			if (parse_range_token_numb(buffer,&State_mode) != SCPI_RES_OK) {

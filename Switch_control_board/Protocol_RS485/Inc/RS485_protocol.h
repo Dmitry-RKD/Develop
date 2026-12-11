@@ -35,5 +35,6 @@ uint8_t RS485_Master_IsBusy(void);
 
 HAL_StatusTypeDef Protocol_SendCommand(uint8_t address,uint8_t command,uint8_t *data,uint8_t data_len);
 HAL_StatusTypeDef Protocol_SendResultRequest(uint8_t address);
+HAL_StatusTypeDef RS485_Cmd_TransmitReceive(uint8_t *tx, uint16_t len, uint8_t *rx);
 
 #endif /* INC_RS485_PROTOCOL_H_ */

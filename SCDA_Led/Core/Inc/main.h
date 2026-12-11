@@ -58,44 +58,36 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define B1_Pin GPIO_PIN_13
-#define B1_GPIO_Port GPIOC
-#define Button_Pin GPIO_PIN_0
-#define Button_GPIO_Port GPIOC
 #define CS_SPI2_Pin GPIO_PIN_1
 #define CS_SPI2_GPIO_Port GPIOC
 #define RESET_Pin GPIO_PIN_1
 #define RESET_GPIO_Port GPIOA
-#define USART_TX_Pin GPIO_PIN_2
-#define USART_TX_GPIO_Port GPIOA
-#define USART_RX_Pin GPIO_PIN_3
-#define USART_RX_GPIO_Port GPIOA
-#define LD2_Pin GPIO_PIN_5
-#define LD2_GPIO_Port GPIOA
-#define A2_MUX2_Pin GPIO_PIN_6
-#define A2_MUX2_GPIO_Port GPIOA
-#define A0_MUX2_Pin GPIO_PIN_7
-#define A0_MUX2_GPIO_Port GPIOA
-#define A3_MUX1_Pin GPIO_PIN_5
-#define A3_MUX1_GPIO_Port GPIOC
-#define A1_MUX1_Pin GPIO_PIN_6
-#define A1_MUX1_GPIO_Port GPIOC
+#define A0_MUX1_Pin GPIO_PIN_0
+#define A0_MUX1_GPIO_Port GPIOB
+#define A1_MUX1_Pin GPIO_PIN_1
+#define A1_MUX1_GPIO_Port GPIOB
+#define A2_MUX1_Pin GPIO_PIN_2
+#define A2_MUX1_GPIO_Port GPIOB
+#define A1_MUX1C6_Pin GPIO_PIN_6
+#define A1_MUX1C6_GPIO_Port GPIOC
 #define DATA_MUX_Pin GPIO_PIN_8
 #define DATA_MUX_GPIO_Port GPIOC
-#define ENABLE_MUX_Pin GPIO_PIN_9
-#define ENABLE_MUX_GPIO_Port GPIOC
-#define A1_MUX2_Pin GPIO_PIN_12
-#define A1_MUX2_GPIO_Port GPIOA
 #define TMS_Pin GPIO_PIN_13
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14
 #define TCK_GPIO_Port GPIOA
+#define A3_MUX1_Pin GPIO_PIN_2
+#define A3_MUX1_GPIO_Port GPIOD
 #define SWO_Pin GPIO_PIN_3
 #define SWO_GPIO_Port GPIOB
-#define A0_MUX1_Pin GPIO_PIN_8
-#define A0_MUX1_GPIO_Port GPIOB
-#define A2_MUX1_Pin GPIO_PIN_9
-#define A2_MUX1_GPIO_Port GPIOB
+#define A2_MUX2_Pin GPIO_PIN_4
+#define A2_MUX2_GPIO_Port GPIOB
+#define A1_MUX2_Pin GPIO_PIN_5
+#define A1_MUX2_GPIO_Port GPIOB
+#define A0_MUX2_Pin GPIO_PIN_6
+#define A0_MUX2_GPIO_Port GPIOB
+#define ENABLE_MUX_Pin GPIO_PIN_7
+#define ENABLE_MUX_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

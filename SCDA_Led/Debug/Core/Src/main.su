@@ -6,5 +6,5 @@
 ../Core/Src/main.c:318:13:MX_USART2_UART_Init	8	static
 ../Core/Src/main.c:349:13:MX_DMA_Init	16	static
 ../Core/Src/main.c:367:13:MX_GPIO_Init	48	static
-../Core/Src/main.c:449:6:HAL_TIM_PWM_PulseFinishedCallback	16	static
-../Core/Src/main.c:460:6:Error_Handler	8	static
+../Core/Src/main.c:450:6:HAL_TIM_PWM_PulseFinishedCallback	16	static
+../Core/Src/main.c:461:6:Error_Handler	8	static

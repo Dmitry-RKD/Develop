@@ -101,9 +101,9 @@ int main(void)
   /* USER CODE BEGIN 2 */
   Relay_init();
   Protocol_Init();
-//  if (EEPROM_Init()!=HAL_OK)
-//	  Error_Handler();
-//  EEPROM_LoadAll();
+  if (EEPROM_Init()!=HAL_OK)
+	  Error_Handler();
+  EEPROM_LoadAll();
   RS485_StartReceive();
   /* USER CODE END 2 */
 
@@ -318,7 +318,7 @@ static void MX_GPIO_Init(void)
   /*Configure GPIO pin : RE_DE_Pin */
   GPIO_InitStruct.Pin = RE_DE_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(RE_DE_GPIO_Port, &GPIO_InitStruct);
 

@@ -1,5 +1,5 @@
 LED_WS2812/Src/ws2812.o: ../LED_WS2812/Src/ws2812.c \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
@@ -30,7 +30,7 @@ LED_WS2812/Src/ws2812.o: ../LED_WS2812/Src/ws2812.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:

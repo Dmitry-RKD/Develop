@@ -1,5 +1,5 @@
 ../Tcp_Server/Src/tcp_scpi_server.c:22:8:SCPI_Write	2
-../Tcp_Server/Src/tcp_scpi_server.c:35:8:SCPI_Write_buf	1
-../Tcp_Server/Src/tcp_scpi_server.c:43:5:SCPI_Error	1
-../Tcp_Server/Src/tcp_scpi_server.c:85:19:tcp_scpi_server_init	3
-../Tcp_Server/Src/tcp_scpi_server.c:112:6:run_tcp_scpi_server	8
+../Tcp_Server/Src/tcp_scpi_server.c:34:8:SCPI_Write_buf	1
+../Tcp_Server/Src/tcp_scpi_server.c:42:5:SCPI_Error	1
+../Tcp_Server/Src/tcp_scpi_server.c:87:19:tcp_scpi_server_init	3
+../Tcp_Server/Src/tcp_scpi_server.c:103:6:run_tcp_scpi_server	8

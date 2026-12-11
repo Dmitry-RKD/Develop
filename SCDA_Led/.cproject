@@ -181,15 +181,7 @@
 		<project id="LED_Ethernet.null.1366365709" name="LED_Ethernet"/>
 	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
-	<storageModule moduleId="scannerConfiguration">
-		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1816584870;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1816584870.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1397282599;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1853115858">
-			<autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.731147588;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.731147588.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.911232714;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1266712910">
-			<autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
 	<storageModule moduleId="refreshScope"/>
+	<storageModule moduleId="scannerConfiguration"/>
 </cproject>

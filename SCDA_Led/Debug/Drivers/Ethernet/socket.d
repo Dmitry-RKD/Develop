@@ -31,7 +31,7 @@ Drivers/Ethernet/socket.o: ../Drivers/Ethernet/socket.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
  ../Drivers/Ethernet/W5500/w5500.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_conf.h
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_conf.h
 ../Drivers/Ethernet/socket.h:
 ../Drivers/Ethernet/wizchip_conf.h:
 ../Core/Inc/Config.h:
@@ -66,4 +66,4 @@ Drivers/Ethernet/socket.o: ../Drivers/Ethernet/socket.c \
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
 ../Drivers/Ethernet/W5500/w5500.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_conf.h:

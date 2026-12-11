@@ -28,11 +28,11 @@
 
 #define TCP_SERVER_SOCKET 4
 #define TCP_SERVER_PORT	5025
-#define TCP_SIZE_TX_BUF 512
-#define TCP_SIZE_RX_BUF 512
+#define TCP_SIZE_TX_BUF 1024
+#define TCP_SIZE_RX_BUF 1024
 
 #define STATIC_IP {192,168,1,193}
-#define MAC_ADRES {0xAA,0xBB,0xCC,0xDD,0xEE,0xFF,}
+#define MAC_ADRES {0x00,0x00,0x11,0xEE,0xEE,0xFF,}
 #define SUBNET_MASK {255,255,255,0}
 #define GATE_WAY {192,168,1,15}
 #define FRAMEWORK {0,0,1}
@@ -57,9 +57,9 @@ extern UART_HandleTypeDef huart2;
 
 /* --------------------------------- WS2812 Config Begin ------------------------------------------*/
 extern TIM_HandleTypeDef htim1;
-extern DMA_HandleTypeDef hdma_tim1_ch1;
+extern DMA_HandleTypeDef hdma_tim1_ch2;
 #define TIM_WS2812 htim1
-#define CH_WS2812 hdma_tim1_ch1;
+#define CH_WS2812 hdma_tim1_ch2
 #define TIM_CH_WS2812 TIM_CHANNEL_2
 
 #define FLASH_TEMP 3

@@ -24,16 +24,16 @@ SCPI_lib/Src/parser.o: ../SCPI_lib/Src/parser.c ../Core/Inc/config.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/parser.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/parser.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/config.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/cc.h \
  ../SCPI_lib/Src/parser_private.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/types.h \
  ../SCPI_lib/Src/utils_private.h ../SCPI_lib/Src/lexer_private.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/error.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/constants.h \
- C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/utils.h
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/error.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/constants.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/utils.h
 ../Core/Inc/config.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
@@ -61,14 +61,14 @@ SCPI_lib/Src/parser.o: ../SCPI_lib/Src/parser.c ../Core/Inc/config.h \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/parser.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/config.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/cc.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/parser.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/config.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/cc.h:
 ../SCPI_lib/Src/parser_private.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/types.h:
 ../SCPI_lib/Src/utils_private.h:
 ../SCPI_lib/Src/lexer_private.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/error.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/constants.h:
-C:/Users/Dmitry/Desktop/GIT/git/Switch_control_board/SCPI_lib/Inc/utils.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/error.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/constants.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/Switch_control_board/SCPI_lib/Inc/utils.h:

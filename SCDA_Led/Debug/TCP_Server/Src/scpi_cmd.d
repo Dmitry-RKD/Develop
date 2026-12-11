@@ -1,12 +1,12 @@
 TCP_Server/Src/scpi_cmd.o: ../TCP_Server/Src/scpi_cmd.c \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/TCP_Server/Inc/scpi_cmd.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/config.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/cc.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/parser.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/error.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/ieee488.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/TCP_Server/Inc/scpi_cmd.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/config.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/cc.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/parser.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/error.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/ieee488.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h \
  ../Core/Inc/stm32f4xx_hal_conf.h \
@@ -37,15 +37,15 @@ TCP_Server/Src/scpi_cmd.o: ../TCP_Server/Src/scpi_cmd.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/TCP_Server/Inc/scpi_cmd.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/config.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/cc.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/parser.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/types.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/error.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/ieee488.h:
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/TCP_Server/Inc/scpi_cmd.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/config.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/cc.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/parser.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/types.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/error.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/SCPI_lib/Inc/ieee488.h:
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
@@ -77,4 +77,4 @@ C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/SCPI_lib/Inc/ieee488.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/LED_WS2812/Inc/ws2812.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/LED_WS2812/Inc/ws2812.h:

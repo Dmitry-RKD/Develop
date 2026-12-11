@@ -30,7 +30,7 @@ Drivers/Ethernet/wizchip_port.o: ../Drivers/Ethernet/wizchip_port.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
  ../Drivers/Ethernet/wizchip_conf.h ../Core/Inc/Config.h \
  ../Core/Inc/main.h ../Drivers/Ethernet/W5500/w5500.h \
- C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_conf.h \
+ C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_conf.h \
  ../Drivers/Ethernet/socket.h ../Drivers/Ethernet/DHCP/dhcp.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
@@ -66,6 +66,6 @@ Drivers/Ethernet/wizchip_port.o: ../Drivers/Ethernet/wizchip_port.c \
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Drivers/Ethernet/W5500/w5500.h:
-C:/Users/VirtWin10/Desktop/Home_mode/SCDA_Led/Drivers/Ethernet/wizchip_conf.h:
+C:/Users/VirtWin10/Desktop/Test_version_develop/SCDA_Led/Drivers/Ethernet/wizchip_conf.h:
 ../Drivers/Ethernet/socket.h:
 ../Drivers/Ethernet/DHCP/dhcp.h:

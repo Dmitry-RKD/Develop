@@ -72,8 +72,8 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_TIM1_Init(void);
-static void MX_USART2_UART_Init(void);
 static void MX_SPI2_Init(void);
+static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
@@ -113,8 +113,8 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_TIM1_Init();
-  MX_USART2_UART_Init();
   MX_SPI2_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   _NetSettings *last = SettingsFindLast();
   if (last != NULL)
@@ -376,56 +376,50 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOH_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
+  __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, CS_SPI2_Pin|A3_MUX1_Pin|A1_MUX1_Pin|ENABLE_MUX_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, CS_SPI2_Pin|A1_MUX1C6_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, RESET_Pin|LD2_Pin|A2_MUX2_Pin|A0_MUX2_Pin
-                          |A1_MUX2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(RESET_GPIO_Port, RESET_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, A0_MUX1_Pin|A2_MUX1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, A0_MUX1_Pin|A1_MUX1_Pin|A2_MUX1_Pin|A2_MUX2_Pin
+                          |A1_MUX2_Pin|A0_MUX2_Pin|ENABLE_MUX_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : B1_Pin */
-  GPIO_InitStruct.Pin = B1_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(A3_MUX1_GPIO_Port, A3_MUX1_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : Button_Pin */
-  GPIO_InitStruct.Pin = Button_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(Button_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : CS_SPI2_Pin A3_MUX1_Pin ENABLE_MUX_Pin */
-  GPIO_InitStruct.Pin = CS_SPI2_Pin|A3_MUX1_Pin|ENABLE_MUX_Pin;
+  /*Configure GPIO pin : CS_SPI2_Pin */
+  GPIO_InitStruct.Pin = CS_SPI2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+  HAL_GPIO_Init(CS_SPI2_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : RESET_Pin LD2_Pin */
-  GPIO_InitStruct.Pin = RESET_Pin|LD2_Pin;
+  /*Configure GPIO pin : RESET_Pin */
+  GPIO_InitStruct.Pin = RESET_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(RESET_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : A2_MUX2_Pin A0_MUX2_Pin A1_MUX2_Pin */
-  GPIO_InitStruct.Pin = A2_MUX2_Pin|A0_MUX2_Pin|A1_MUX2_Pin;
+  /*Configure GPIO pins : A0_MUX1_Pin A1_MUX1_Pin A2_MUX1_Pin A2_MUX2_Pin
+                           A1_MUX2_Pin A0_MUX2_Pin */
+  GPIO_InitStruct.Pin = A0_MUX1_Pin|A1_MUX1_Pin|A2_MUX1_Pin|A2_MUX2_Pin
+                          |A1_MUX2_Pin|A0_MUX2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : A1_MUX1_Pin */
-  GPIO_InitStruct.Pin = A1_MUX1_Pin;
+  /*Configure GPIO pin : A1_MUX1C6_Pin */
+  GPIO_InitStruct.Pin = A1_MUX1C6_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(A1_MUX1_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(A1_MUX1C6_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : DATA_MUX_Pin */
   GPIO_InitStruct.Pin = DATA_MUX_Pin;
@@ -433,12 +427,19 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(DATA_MUX_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : A0_MUX1_Pin A2_MUX1_Pin */
-  GPIO_InitStruct.Pin = A0_MUX1_Pin|A2_MUX1_Pin;
+  /*Configure GPIO pin : A3_MUX1_Pin */
+  GPIO_InitStruct.Pin = A3_MUX1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+  HAL_GPIO_Init(A3_MUX1_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : ENABLE_MUX_Pin */
+  GPIO_InitStruct.Pin = ENABLE_MUX_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(ENABLE_MUX_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
