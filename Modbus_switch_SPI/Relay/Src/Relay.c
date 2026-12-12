@@ -11,7 +11,7 @@
 uint8_t relay_state[MASK_BUFFER_SIZE] = {0,};
 uint8_t relay_outputs[MASK_BUFFER_SIZE] = {0,};
 uint8_t relay_nuber_state[MASK_BUFFER_SIZE] = {0,};
-uint8_t relay_count[RELAY_COUNT] = {0,};
+uint32_t relay_count[RELAY_COUNT] = {0,};
 
 void Relay_mask_apply (uint8_t cmd);
 void Update_statte_relay(uint8_t *relay);

@@ -69,8 +69,8 @@ all: main-build
 main-build: Modbus_switch_SPI.elf secondary-outputs
 
 # Tool invocations
-Modbus_switch_SPI.elf Modbus_switch_SPI.map: $(OBJS) $(USER_OBJS) C:\Users\VirtWin10\Desktop\Test_version_develop\Modbus_switch_SPI\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Modbus_switch_SPI.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\VirtWin10\Desktop\Test_version_develop\Modbus_switch_SPI\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Modbus_switch_SPI.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Modbus_switch_SPI.elf Modbus_switch_SPI.map: $(OBJS) $(USER_OBJS) C:\Users\Dmitry\Desktop\Работа\Test_version_develop\Develop\Modbus_switch_SPI\STM32F103C8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Modbus_switch_SPI.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m3 -T"C:\Users\Dmitry\Desktop\Работа\Test_version_develop\Develop\Modbus_switch_SPI\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Modbus_switch_SPI.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

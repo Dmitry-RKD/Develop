@@ -36,6 +36,6 @@ void Update_statte_relay(uint8_t *relay);
 
 extern uint8_t relay_state[MASK_BUFFER_SIZE];
 extern uint8_t relay_outputs[MASK_BUFFER_SIZE];
-extern uint8_t relay_count[RELAY_COUNT];
+extern uint32_t relay_count[RELAY_COUNT];
 extern uint8_t relay_nuber_state[MASK_BUFFER_SIZE];
 #endif /* INC_RELAY_H_ */

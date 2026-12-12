@@ -1,5 +1,5 @@
 Protocol/Src/Protocol.o: ../Protocol/Src/Protocol.c \
- C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Protocol/Inc/Protocol.h \
+ C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Protocol/Inc/Protocol.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h \
@@ -26,11 +26,11 @@ Protocol/Src/Protocol.o: ../Protocol/Src/Protocol.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h ../Core/Inc/main.h \
- C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Relay/Inc/Relay.h \
- C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Modbus/Inc/Modbus.h \
- C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Relay/Inc/Relay_map.h \
- C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h
-C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Protocol/Inc/Protocol.h:
+ C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Relay/Inc/Relay.h \
+ C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Modbus/Inc/Modbus.h \
+ C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Relay/Inc/Relay_map.h \
+ C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h
+C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Protocol/Inc/Protocol.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h:
@@ -59,7 +59,7 @@ C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Protocol/Inc/P
 ../Core/Inc/Config.h:
 ../Core/Inc/main.h:
 ../Core/Inc/main.h:
-C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Relay/Inc/Relay.h:
-C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Modbus/Inc/Modbus.h:
-C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/Relay/Inc/Relay_map.h:
-C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h:
+C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Relay/Inc/Relay.h:
+C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Modbus/Inc/Modbus.h:
+C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/Relay/Inc/Relay_map.h:
+C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h:

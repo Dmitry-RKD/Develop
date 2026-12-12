@@ -100,11 +100,10 @@ int main(void)
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
   Relay_init();
+  if (EEPROM_Init() == HAL_OK) {
+	  EEPROM_LoadAll();
+  }
   Protocol_Init();
-  if (EEPROM_Init()!=HAL_OK)
-	  Error_Handler();
-  EEPROM_LoadAll();
-  RS485_StartReceive();
   /* USER CODE END 2 */
 
   /* Infinite loop */

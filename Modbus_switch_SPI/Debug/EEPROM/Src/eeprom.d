@@ -1,5 +1,5 @@
 EEPROM/Src/eeprom.o: ../EEPROM/Src/eeprom.c \
- C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h \
+ C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h \
  ../Core/Inc/main.h ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h \
  ../Core/Inc/stm32f1xx_hal_conf.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_rcc.h \
@@ -26,7 +26,7 @@ EEPROM/Src/eeprom.o: ../EEPROM/Src/eeprom.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_spi.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
  ../Core/Inc/Config.h ../Core/Inc/main.h
-C:/Users/VirtWin10/Desktop/Test_version_develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h:
+C:/Users/Dmitry/Desktop/Работа/Test_version_develop/Develop/Modbus_switch_SPI/EEPROM/Inc/eeprom.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:
 ../Core/Inc/stm32f1xx_hal_conf.h:

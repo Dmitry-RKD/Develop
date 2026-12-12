@@ -22,21 +22,21 @@ static uint8_t uart_rx_byte;
 static uint32_t rx_last_time_tick = 0;
 static uint32_t timer[2];
 
-/* перевод RS485 в режим приема и вкл приема 1 байта */
+
 void RS485_StartReceive(void) {
 	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, RESET);
     HAL_UART_Receive_IT(MODBUS_UART, &uart_rx_byte, 1);
 }
 
 
-/* перевод RS485 в режим передачи и передача посылки */
+
 void RS485_StartTrancive(uint8_t *data, uint8_t len) {
 	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, SET);
     HAL_UART_Transmit(MODBUS_UART,data,len, 100 );
 	HAL_GPIO_WritePin(RE_DE_GPIO_Port, RE_DE_Pin, RESET);
 }
 
-/* Расчет контрольной суммы */
+
 uint16_t Protocol_CRC16(const uint8_t *data, uint16_t len) {
 	uint16_t crc = 0xFFFF;
 	for (uint16_t pos = 0; pos < len; pos++) {
@@ -51,7 +51,6 @@ uint16_t Protocol_CRC16(const uint8_t *data, uint16_t len) {
 	return crc;
 }
 
-/* Получения ожидаемой длинны данных в зависисмоти от команды */
 uint8_t Protocol_GetFrameLength(uint8_t cmd) {
 	switch (cmd) {
 	case CMD_RESULT:
@@ -72,12 +71,13 @@ uint8_t Protocol_GetFrameLength(uint8_t cmd) {
 		return 4;
 	case CMD_GET_STATE_RELAY:
 		return 4;
+	case CMD_GET_DEVICE_INFO:
+		return 4;
 	default:
 		return 0;
 	}
 }
 
-/* Иницилизация и получения адресса Slave */
 void Protocol_Init(void) {
     memset(&Info, 0, sizeof(Info));
     uint8_t bit_read[4] = {0,};
@@ -89,8 +89,6 @@ void Protocol_Init(void) {
     RS485_StartReceive();
 }
 
-
-/* Формирования поссылки для отправки и отправка поссылки */
 static void Protocol_SendResult(void) {
 	uint8_t *tx = Info.tx_buffer;
 	tx[0] = Info.slave_addr;
@@ -109,7 +107,24 @@ static void Protocol_SendResult(void) {
 	RS485_StartTrancive(Info.tx_buffer, Info.tx_len);
 }
 
-/* Обработка кадра  */
+#define DEVICE_INFO_DATA_LEN (1U + EEPROM_FW_VERSION_LEN + 4U + 2U)
+_Static_assert(DEVICE_INFO_DATA_LEN <= TX_BUFFER_SIZE - 7U, "Device info exceeds TX frame");
+
+static void Protocol_SendDeviceInfo(void) {
+    Deviciinfo_t metadata;
+    uint8_t *data = Info.result_data;
+    data[0] = (uint8_t)EEPROM_GetDeviceInfo(&metadata);
+    memcpy(&data[1], metadata.firmware_version, EEPROM_FW_VERSION_LEN);
+    uint8_t pos = 1U + EEPROM_FW_VERSION_LEN;
+    for (uint8_t i = 0U; i < 4U; i++)
+        data[pos++] = (uint8_t)(metadata.factory_number >> (8U * i));
+    data[pos++] = (uint8_t)metadata.relay_count;
+    data[pos++] = (uint8_t)(metadata.relay_count >> 8);
+    Info.last_cmd = CMD_GET_DEVICE_INFO;
+    Info.last_status = STATUS_OK;
+    Info.result_len = DEVICE_INFO_DATA_LEN;
+    Protocol_SendResult();
+}
 
 static uint8_t Protocol_CheckFrame(void) {
     if (Info.rx_error)
@@ -124,13 +139,11 @@ static uint8_t Protocol_CheckFrame(void) {
     uint16_t crc_calc = Protocol_CRC16(Info.rx_buffer,Info.rx_len - 2);
     uint16_t crc_received =(uint16_t)Info.rx_buffer[Info.rx_len - 2] | ((uint16_t)Info.rx_buffer[Info.rx_len - 1] << 8);
 
-//    if (crc_calc != crc_received)
-//        return STATUS_BAD_CRC;
+    if (crc_calc != crc_received)
+        return STATUS_BAD_CRC;
 
     return STATUS_OK;
 }
-
-/* Обработка посылки */
 
 void Protocol_Process(void) {
     if (!Info.rx_complete)
@@ -145,17 +158,17 @@ void Protocol_Process(void) {
 			break;
 
 		case CMD_CLOSE:
-			CMD_set_relay(Info.cmd, &Info.rx_buffer[2], Info.rx_len - 2);
-			Info.last_cmd = received_cmd;
-			Info.last_status = STATUS_OK;
+			Info.last_status = (CMD_set_relay(Info.cmd, &Info.rx_buffer[2], Info.rx_len - 2) == HAL_OK)
+                ? STATUS_OK : STATUS_ERROR;
+            Info.last_cmd = received_cmd;
 			Info.result_len = 0;
 			timer[1] = HAL_GetTick();
 			break;
 
 		case CMD_OPEN:
-			CMD_set_relay(Info.cmd, &Info.rx_buffer[2], Info.rx_len - 2);
-			Info.last_cmd = received_cmd;
-			Info.last_status = STATUS_OK;
+			Info.last_status = (CMD_set_relay(Info.cmd, &Info.rx_buffer[2], Info.rx_len - 2) == HAL_OK)
+                ? STATUS_OK : STATUS_ERROR;
+            Info.last_cmd = received_cmd;
 			Info.result_len = 0;
 			break;
 
@@ -192,6 +205,10 @@ void Protocol_Process(void) {
 			Info.last_cmd = received_cmd;
 			Info.last_status = STATUS_OK;
 			Info.result_len = 0;
+			break;
+
+		case CMD_GET_DEVICE_INFO:
+			Protocol_SendDeviceInfo();
 			break;
 
 		case CMD_GET_STATE_RELAY:
@@ -231,8 +248,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart) {
 			HAL_UART_Receive_IT(MODBUS_UART, &uart_rx_byte, 1);
 	}
 }
-
-/* ---------- Приём одного байта ---------- */
 
 void Protocol_RxByte(uint8_t byte) {
 

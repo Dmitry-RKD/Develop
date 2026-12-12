@@ -15,6 +15,7 @@ extern I2C_HandleTypeDef hi2c1;
 extern UART_HandleTypeDef huart1;
 
 #define FRIMWARE_VERSION "1.1.2"
+#define DEFAULT_FACTORY_NUMBER 0U
 #define MODBUS_UART		&huart1
 
 
@@ -43,6 +44,7 @@ enum {
 	CMD_EEPROM_READ,
 	CMD_RESET,
 	CMD_GET_STATE_RELAY,
+	CMD_GET_DEVICE_INFO = 0x09,
 };
 
 enum {
